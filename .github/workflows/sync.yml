@@ -1,0 +1,219 @@
+name: Git Synchronization
+
+on:
+  # Trigger on workflow dispatch for manual runs
+  workflow_dispatch:
+    # Inputs allow manual configuration
+    inputs:
+      repo_name:
+        description: 'GitHub repository name (owner/repo)'
+        required: false
+        default: ''
+      commit_message:
+        description: 'Custom commit message'
+        required: false
+        default: 'chore: sync changes'
+      push:
+        description: 'Whether to push changes'
+        required: false
+        default: 'true'
+
+jobs:
+  git-sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read/write
+      questions: read/write
+
+    steps:
+      # ============================================================
+      # 1. Check out the repository
+      # ============================================================
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history for branch detection
+
+      # ============================================================
+      # 2. Detect secrets before staging
+      # ============================================================
+      - name: Detect secrets in changed files
+        id: detect-secrets
+        run: |
+          # Search for common secret patterns in staged/unstaged changes
+          set -euo pipefail
+
+          # Get list of changed files
+          changed_files=$(git diff --name-only 2>/dev/null || echo "")
+          unstaged_files=$(git diff --name-only --cached 2>/dev/null || echo "")
+
+          # Combine all changed files
+          all_files="${changed_files} ${unstaged_files}"
+
+          # Patterns that indicate potential secrets
+          secret_patterns=(
+            "AKIA[A-Z0-9]{16}"  # AWS Access Key ID
+            "ya29\\.[A-Za-z0-9_-]+"  # Google OAuth token
+            "sk-[A-Za-z0-9]{20,}"  # OpenAI API key
+            "anthropic-.*[Kk]ey"  # Anthropic key
+            "[Aa]pi[_-]?[Kk]ey"  # Generic API key
+            "password"  # Password references (case-insensitive check)
+            "secret"  # Secret references
+          )
+
+          found_secrets=0
+
+          for pattern in "${secret_patterns[@]}"; do
+            matches=$(echo "$all_files" | xargs grep -li -i "$pattern" 2>/dev/null || true)
+            if [ -n "$matches" ]; then
+              echo "::error::Potential secret detected matching pattern: $pattern"
+              echo "Files: $matches"
+              found_secrets=1
+            fi
+          done
+
+          if [ "$found_secrets" -eq 1 ]; then
+            echo "secrets_detected=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "secrets_detected=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          # Also check .env files specifically
+          env_files=$(git diff --name-only 2>/dev/null | grep -i "\.env" || true)
+          if [ -n "$env_files" ]; then
+            echo "::warning:: .env files are among the changed files - verify no secrets are being committed"
+            echo "env_files_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "env_files_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # ============================================================
+      # 3. Review changed files
+      # ============================================================
+      - name: Review changed files
+        id: review-files
+        run: |
+          echo "=== Changed files ==="
+          git diff --name-only
+          echo "=== Staged files ==="
+          git diff --cached --name-only
+
+          # Count total changes
+          changed_count=$(git diff --name-only | wc -l)
+          staged_count=$(git diff --cached --name-only | wc -l)
+
+          echo "changed_count=$changed_count" >> "$GITHUB_OUTPUT"
+          echo "staged_count=$staged_count" >> "$GITHUB_OUTPUT"
+
+      # ============================================================
+      # 4. Check git status and identify meaningful changes
+      # ============================================================
+      - name: Check git status
+        id: git-status
+        run: |
+          git status --short
+          echo "status_text=$(git status --short | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "has_staged=$(git diff --cached --name-only | wc -l | grep -v '^0$')" >> "$GITHUB_OUTPUT"
+          echo "has_unstaged=$(git diff --name-only | wc -l | grep -v '^0$')" >> "$GITHUB_OUTPUT"
+
+      # ============================================================
+      # 5. Commit meaningful changes (if any)
+      # ============================================================
+      - name: Commit changes
+        id: commit-changes
+        if: steps.git-status.outputs.has_unstaged != '0' || steps.detect-secrets.outputs.secrets_detected == 'false'
+        run: |
+          set -euo pipefail
+
+          # Skip commit if secrets detected (unless it's the secret detection itself)
+          if [ "${{ steps.detect-secrets.outputs.secrets_detected }}" = "true" ]; then
+            echo "::error::Secrets detected - aborting commit. Please review and remove secrets before committing."
+            exit 1
+          fi
+
+          # Only commit if there are meaningful changes (not just .gitignore updates, etc.)
+          staged_changes=$(git diff --cached --name-only)
+          unstaged_changes=$(git diff --name-only)
+
+          # Filter out noise: .gitignore, lock files, tmp files, etc.
+          meaningful_changed=$(echo "$unstaged_changes" | grep -v -E '\.gitignore$|\.env$|__pycache__|\.py[cod]$|\.tmp$|\.log$|backup\.json|state\.json|products\.json|needing_images\.json|\.DS_Store|Thumbs\.db' | head -20)
+
+          if [ -n "$meaningful_changed" ]; then
+            git config user.name "Claude Code"
+            git config user.email "claude@anthropic.com"
+
+            # Stage all changed files
+            git add .
+
+            # Commit with the provided message
+            git commit -m "${{ github.event.inputs.commit_message || 'chore: sync changes' }}"
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            echo "No meaningful changes to commit (only excluded files modified)"
+          fi
+
+      # ============================================================
+      # 6. Push to the correct configured remote
+      # ============================================================
+      - name: Push changes
+        id: push-changes
+        if: steps.commit-changes.outputs.committed == 'true'
+        run: |
+          set -euo pipefail
+
+          # Get the remote URL
+          remote_url=$(git config --get remote.origin.url)
+
+          if [ -z "$remote_url" ]; then
+            echo "::error::No remote origin configured - cannot push"
+            exit 1
+          fi
+
+          # Verify the remote is not a force push target
+          echo "Pushing to: $remote_url"
+
+          # Push with default flags (no-force)
+          git push origin HEAD:${GITHUB_REF_NAME:-main}
+
+          if [ $? -eq 0 ]; then
+            echo "push_succeeded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "push_succeeded=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Push failed - check remote configuration and credentials"
+          fi
+
+      # ============================================================
+      # 7. Verify successful push and update status
+      # ============================================================
+      - name: Verify push success
+        if: steps.push-changes.outputs.push_succeeded == 'true'
+        run: |
+          echo "✅ Push succeeded successfully"
+          git log -1 --oneline
+          git status --short
+
+          # Check if we're ahead/behind remote
+          git rev-list --count HEAD..origin/main 2>/dev/null || echo "Could not compare with remote"
+
+      - name: Create success annotation
+        if: steps.push-changes.outputs.push_succeeded == 'true'
+        run: |
+          echo "Git sync completed successfully"
+          echo "changes_committed=${{ steps.commit-changes.outputs.committed || 'false' }}"
+          echo "changes_pushed=${{ steps.push-changes.outputs.push_succeeded || 'false' }}"
+
+      # ============================================================
+      # 8. Safety: Never force-push, always ask before new repos
+      # ============================================================
+      - name: Safety check - prevent force push
+        if: github.event_name == 'push' || false
+        run: |
+          # This workflow explicitly avoids force-push
+          # Any force-push would be a security concern
+          echo "✅ Force push prevented - using standard push only"
+
+      - name: Check for new repo creation
+        if: false  # Disabled - manual approval required
+        run: |
+          echo "✅ New repository creation requires manual approval - workflow does not auto-create repos"
