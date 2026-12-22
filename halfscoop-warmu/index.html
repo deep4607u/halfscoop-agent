@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Fitness Motion Graphic</title>
+  <style>
+    body { margin: 0; background: #0b0d17; overflow: hidden; }
+    #slider-container { position: fixed; bottom: 20px; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+    #slider { width: calc(100% - 100px); }
+    #playBtn { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div id="slider-container">
+    <button id="playBtn">▶</button>
+    <input type="range" id="slider" min="0" max="13" step="0.01" value="0">
+    <span id="time">0.00s</span>
+  </div>
+
+  <script type="module">
+    const W = 1080, H = 1920;
+    const svg = document.getElementById('svg');
+    const slider = document.getElementById('slider');
+    const timeEl = document.getElementById('time');
+    const playBtn = document.getElementById('playBtn');
+
+    let playing = false;
+    let start = 0;
+
+    function ease(x) {
+      x = Math.max(0, Math.min(1, x));
+      return 1 - Math.pow(1 - x, 3);
+    }
+
+    function render(t) {
+      const time = Math.max(0, Math.min(13, t));
+
+      svg.innerHTML = `<rect width="${W}" height="${H}" fill="#0b0d17"/>`;
+
+      const fadeIn = Math.min(1, time / 1.0);
+
+      if (time < 10.0) {
+        svg.innerHTML += `<text x="540" y="200" fill="#F5B301" font-size="96" font-family="Arial" text-anchor="middle" opacity="${fadeIn}">SKIP THE WARM-UP?</text>`;
+        svg.innerHTML += `<text x="540" y="280" fill="#F5B301" font-size="48" font-family="Arial" text-anchor="middle" opacity="${fadeIn}">WATCH WHAT HAPPENS.</text>`;
+
+        svg.innerHTML += `<text x="540" y="360" text-anchor="middle" font-family="Arial" font-size="32" fill="#ffffff" opacity="${fadeIn}">REPS TRACKER</text>`;
+
+        const topY = 450, boxSize = 80, gap = 20, startX = 120;
+
+        svg.innerHTML += `<text x="${startX}" y="${topY - 30}" font-family="Arial" font-size="24" fill="#888888">NO WARM-UP</text>`;
+        svg.innerHTML += `<text x="${startX + 400}" y="${topY - 30}" font-family="Arial" font-size="24" fill="#888888">WARM-UP</text>`;
+
+        for (let j = 0; j < 5; j++) {
+          const boxX = startX + j * (boxSize + gap);
+          let boxColor = '#ffffff';
+          if (time > 0.3) {
+            const boxNum = Math.floor((time - 0.3) / 1.4);
+            if (j < boxNum) boxColor = '#F5B301';
+          }
+          if (j === 3 && time > 4.4) boxColor = '#ff4444';
+          svg.innerHTML += `<rect x="${boxX}" y="${topY}" width="${boxSize}" height="${boxSize}" fill="${boxColor}" opacity="1" rx="8"/>`;
+
+          if (j === 3 && time > 4.4 && time < 4.8) {
+            const failShade = Math.sin((time - 4.4) * 15) * 0.5 + 0.5;
+            const c = Math.floor(255 * failShade);
+            svg.innerHTML += `<text x="${boxX + boxSize/2}" y="${topY + boxSize/2 + 10}" text-anchor="middle" font-size="48" font-family="Arial" fill="rgb(${c},${c},${c})">X</text>`;
+          }
+        }
+
+        if (time >= 10.0) {
+          for (let j = 0; j < 5; j++) {
+            const boxX = startX + 400 + j * (boxSize + gap);
+            const warmupDone = Math.min(5, Math.floor((time - 10.3) / 1.4) + 1);
+            if (j < warmupDone) {
+              svg.innerHTML += `<rect x="${boxX}" y="${topY}" width="${boxSize}" height="${boxSize}" fill="#F5B301" opacity="1" rx="8"/>`;
+            } else {
+              svg.innerHTML += `<rect x="${boxX}" y="${topY}" width="${boxSize}" height="${boxSize}" fill="#ffffff" opacity="0.3" rx="8"/>`;
+            }
+          }
+        }
+
+        const isFailed = time > 4.4;
+        const barY = 1000 + 50 + Math.sin(time * 2) * 20;
+        const lift = isFailed ? 0.3 : 1;
+
+        svg.innerHTML += `<circle cx="320" cy="${barY - 35}" r="15" fill="#F5B301" fill-opacity="${lift}"/>`;
+        svg.innerHTML += `<line x1="320" y1="${barY - 20}" x2="320" y2="${barY + 60}" stroke="#F5B301" stroke-width="4" stroke-opacity="${lift}"/>`;
+        svg.innerHTML += `<line x1="270" y1="${barY}" x2="400" y2="${barY + 10}" stroke="#F5B301" stroke-width="4" stroke-opacity="${lift}"/>`;
+        svg.innerHTML += `<line x1="370" y1="${barY}" x2="240" y2="${barY + 10}" stroke="${isFailed ? '#ff4444' : '#F5B301'}" stroke-width="4" stroke-opacity="${lift}"/>`;
+        svg.innerHTML += `<line x1="295" y1="${barY + 80}" x2="295" y2="${barY + 120}" stroke="#F5B301" stroke-width="4" stroke-opacity="${lift}"/>`;
+        svg.innerHTML += `<line x1="345" y1="${barY + 80}" x2="345" y2="${barY + 120}" stroke="#F5B301" stroke-width="4" stroke-opacity="${lift}"/>`;
+        svg.innerHTML += `<rect x="240" y="${barY + 140}" width="80" height="4" fill="#555555"/>`;
+
+        svg.innerHTML += `<rect x="260" y="${barY + 6}" width="200" height="12" fill="#555555"/>`;
+        svg.innerHTML += `<rect x="260" y="${barY + 6}" width="40" height="12" fill="${isFailed ? '#ff4444' : '#F5B301'}"/>`;
+        svg.innerHTML += `<rect x="300" y="${barY + 6}" width="40" height="12" fill="${isFailed ? '#ff4444' : '#F5B301'}"/>`;
+        svg.innerHTML += `<rect x="340" y="${barY + 6}" width="40" height="12" fill="${isFailed ? '#ff4444' : '#F5B301'}"/>`;
+        svg.innerHTML += `<rect x="380" y="${barY + 6}" width="40" height="12" fill="${isFailed ? '#ff4444' : 'white'}"/>`;
+        svg.innerHTML += `<rect x="420" y="${barY + 6}" width="40" height="12" fill="white"/>`;
+
+        const skylineY = 1150;
+        for (let k = 0; k < 15; k++) {
+          const bx = (k * 70 + time * 50) % 1200 - 50;
+          const by = 800 + (k % 3) * 300;
+          const bw = 60 + (k % 4) * 30;
+          const bh = 120 + (k % 5) * 40;
+          svg.innerHTML += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#555577" opacity="0.6"/>`;
+        }
+        svg.innerHTML += `<rect x="0" y="${skylineY}" width="1200" height="80" fill="#0b0d17"/>`;
+
+      } else if (time >= 10.0) {
+        const fadeIn2 = Math.min(1, (time - 10.0) / 0.5);
+        svg.innerHTML += `<text x="540" y="200" fill="#F5B301" font-size="96" font-family="Arial" text-anchor="middle" opacity="${fadeIn2}">WARM UP FIRST. LIFT MORE.</text>`;
+        svg.innerHTML += `<text x="540" y="280" fill="#F5B301" font-size="48" font-family="Arial" text-anchor="middle" opacity="${fadeIn2}">WATCH WHAT HAPPENS.</text>`;
+
+        const warmupT = time - 10.0;
+        const barY = 1000 + 50 + Math.sin(warmupT * 2) * 20;
+        const warmupAlpha = warmupT > -0.3 ? Math.min(1, (warmupT + 0.3) / 0.3) : 0;
+
+        svg.innerHTML += `<circle cx="760" cy="${barY - 35}" r="15" fill="#F5B301" fill-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<line x1="760" y1="${barY - 20}" x2="760" y2="${barY + 60}" stroke="#F5B301" stroke-width="4" stroke-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<line x1="710" y1="${barY}" x2="840" y2="${barY + 10}" stroke="#F5B301" stroke-width="4" stroke-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<line x1="840" y1="${barY}" x2="710" y2="${barY + 10}" stroke="#F5B301" stroke-width="4" stroke-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<line x1="735" y1="${barY + 80}" x2="735" y2="${barY + 120}" stroke="#F5B301" stroke-width="4" stroke-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<line x1="785" y1="${barY + 80}" x2="785" y2="${barY + 120}" stroke="#F5B301" stroke-width="4" stroke-opacity="${warmupAlpha}"/>`;
+        svg.innerHTML += `<rect x="680" y="${barY + 140}" width="80" height="4" fill="#555555"/>`;
+
+        svg.innerHTML += `<rect x="680" y="${barY + 6}" width="200" height="12" fill="#555555"/>`;
+        for (let j = 0; j < 5; j++) {
+          svg.innerHTML += `<rect x="${680 + j * 40}" y="${barY + 6}" width="40" height="12" fill="#F5B301"/>`;
+        }
+      }
+    }
+
+    slider.addEventListener('input', () => {
+      timeEl.textContent = parseFloat(slider.value).toFixed(2) + 's';
+      render(parseFloat(slider.value));
+    });
+  </script>
+</body>
+</html>

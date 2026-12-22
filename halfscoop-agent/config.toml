@@ -1,0 +1,58 @@
+[schedule]
+timezone = "Asia/Kolkata"
+daily_time = "10:00"          # informational; the scheduler (cron / GitHub Actions) does the triggering
+
+[research]
+candidates_per_run = 20       # products (not variants) per daily run
+
+[[research.batches]]
+name = "Marketplace bestsellers"
+count = 5
+focus = "Bestselling supplements on Flipkart and HealthKart (best-seller badges, rating counts, rank)."
+
+[[research.batches]]
+name = "Trending and rising"
+count = 5
+focus = "Products gaining popularity in India right now (new launches with fast-growing review counts, trending on Google Shopping, brand-site bestseller sections)."
+
+[[research.batches]]
+name = "Strong customer feedback"
+count = 5
+focus = "Products with consistently strong ratings and many reviews on Flipkart, HealthKart and brand websites."
+
+[[research.batches]]
+name = "Competitor and supplier gaps"
+count = 5
+focus = "Products competitors sell prominently that are likely stocked by HSF Nutrition (hsfnutrition.in) and relevant to the store's existing categories."
+
+[pricing]
+hsf_uplift = 50               # Rule A: HSF listed price + this
+non_hsf_uplift_default = 50   # Rule B default (final selection rule NOT yet configured - flagged on every use)
+non_hsf_uplift_min = 50
+non_hsf_uplift_max = 100
+shipping_cost_inr = 0         # SET YOUR REAL AVERAGE COST - used for loss detection
+payment_fee_percent = 0.0     # SET YOUR REAL GATEWAY FEE - used for loss detection
+
+[monitor]
+price_change_alert_percent = 15
+discontinued_after_missing_days = 3
+max_products_per_run = 0      # 0 = whole catalogue
+
+[seo]
+max_products_per_run = 25
+max_categories_per_run = 5
+title_max = 60
+metadesc_max = 155
+
+[woo]
+page_size = 50
+
+[hsf]
+base_url = "https://www.hsfnutrition.in"
+request_delay_seconds = 1.5   # be polite; check HSF's robots.txt / terms
+
+[official_images]
+enabled = true
+timeout_seconds = 30
+max_images_per_product = 6
+# Brand-specific overrides can be added here if needed

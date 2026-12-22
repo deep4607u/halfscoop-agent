@@ -1,0 +1,22 @@
+{
+  "video": {
+    "duration_seconds": 22,
+    "fps": 30,
+    "total_frames": 660,
+    "resolution": "1080x1920"
+  },
+  "phrasing": [
+    {"start_frame": 0, "end_frame": 20, "text": "A trainer taught perfect lifting form... without ever touching a weight."},
+    {"start_frame": 21, "end_frame": 70, "text": "Marcus ran \"Form First Gym\" where members trained under surveillance cameras."},
+    {"start_frame": 71, "end_frame": 130, "text": "Every morning, he'd review the footage overnight, spot the smallest errors, then send personalized correction videos by lunch."},
+    {"start_frame": 131, "end_frame": 200, "text": "His clients improved faster than any coach could."},
+    {"start_frame": 201, "end_frame": 270, "text": "They said his instructions were \"magical.\""},
+    {"start_frame": 271, "end_frame": 350, "text": "They didn't know he never worked out in the gym at all."},
+    {"start_frame": 351, "end_frame": 420, "text": "He never missed a bad habit."},
+    {"start_frame": 421, "end_frame": 500, "text": "Never once stepped onto the squat rack."},
+    {"start_frame": 501, "end_frame": 580, "text": "His desk was the smartest lifter in the building."},
+    {"start_frame": 581, "end_frame": 660, "text": "He just wished someone would have spotted his posture."}
+  ],
+  "pauses": [0.3, 0.5, 0.4, 0.3, 0.2, 0.3, 0.4, 0.3, 0.2],
+  "pauses_at_end_frames": [30, 85, 145, 210, 280, 355, 425, 505, 595, 660]
+}

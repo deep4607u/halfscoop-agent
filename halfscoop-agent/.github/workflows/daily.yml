@@ -1,0 +1,34 @@
+name: HalfScoop daily agent
+on:
+  schedule:
+    - cron: "30 4 * * *"      # 04:30 UTC = 10:00 AM IST
+  workflow_dispatch:
+concurrency:
+  group: halfscoop-daily      # prevents overlapping runs
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run daily workflow
+        # Dry run unless the repository variable APPLY is set to 'true'
+        run: python -m agent daily ${{ vars.APPLY == 'true' && '--apply' || '' }}
+        env:
+          WOO_URL: ${{ secrets.WOO_URL }}
+          WOO_KEY: ${{ secrets.WOO_KEY }}
+          WOO_SECRET: ${{ secrets.WOO_SECRET }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DB_RESEARCH: ${{ secrets.NOTION_DB_RESEARCH }}
+          NOTION_DB_CHANGELOG: ${{ secrets.NOTION_DB_CHANGELOG }}
+          NOTION_DB_CATEGORIES: ${{ secrets.NOTION_DB_CATEGORIES }}
+          NOTION_DB_REPORTS: ${{ secrets.NOTION_DB_REPORTS }}
+          NOTION_DB_NOTIFICATIONS: ${{ secrets.NOTION_DB_NOTIFICATIONS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

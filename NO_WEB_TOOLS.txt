@@ -1,0 +1,15 @@
+I have no WebSearch, WebFetch, or browser tools available. I can only work with the WooCommerce API and existing files (products.json, needing_images.json, etc.).
+
+The image_agent.py ladder_search function uses web_search() which is a placeholder returning empty results (no SerpAPI key). Without web search or fetch tools, I cannot:
+- Search the web for product images
+- Fetch brand product pages
+- Download and view images from live URLs
+- Complete the research ladder as specified
+
+Available tools:
+- WooCommerce API (READ/WRITE credentials work)
+- File read/write operations
+- PIL for image viewing (if files exist locally)
+- Existing product data in products.json and needing_images.json
+
+To proceed with the research ladder, web search or fetch tools are required. Please provide access to SerpAPI, a browser tool, or alternative web search capabilities.

@@ -1,0 +1,83 @@
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Large media files
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webm
+*.mov
+
+# Log files
+*.log
+log.csv
+server.log
+dashboard.log
+dashboard_output.log
+dashboardserver.log
+
+# Backup and state files
+backup.json
+state.json
+*.backup
+
+# Product data (can be regenerated)
+products.json
+needing_images.json
+
+# Output directories
+out/
+output/
+review/
+backup/
+audio/
+shorts/
+memory/
+original/
+study/
+scripts/
+
+# Temporary files
+temp_script.txt
+nul
+null
+*.tmp
+*.tmp2
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dashboard and large data
+dashboard/
+*.md5
+*.sha256
+
+# Test outputs
+test_output.mp4
+preview_frame_*.png
+
+# Separate project directories
+halfscoop-reels/
+
+# PHP files (if not needed)
+*.php

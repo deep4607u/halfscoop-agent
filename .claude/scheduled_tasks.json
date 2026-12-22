@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "id": "fddc1474",
+      "cron": "0 9 * * *",
+      "prompt": "Daily IG Reel Generation using Half Scoop Agent\n\nUse the /ig-reel-agent skill to generate Instagram Reels for Half Scoop gym supplements.\n\nWorkflow:\n1. Call /ig-reel-agent with a rotating daily topic\n2. Generate hook options using hooks.json formulas\n3. Create script with proper timing (15-45 seconds)\n4. Generate voice narration using ElevenLabs Roger voice (CwhRBWXzGAHq8TQ4Fs17)\n5. Render MP4 with baked audio\n6. Place in out/ directory\n7. Output a summary of what was generated\n\nRotating topic schedule:\n- Monday: Supplement stack recommendations\n- Tuesday: Exercise form tutorials\n- Wednesday: Product comparisons\n- Thursday: Supplement selection guides\n- Friday: Exercise flow/technique\n- Saturday: Mixed fitness content\n- Sunday: Recap or planning\n\nRequirements: ELEVENLABS_API_KEY in environment",
+      "createdAt": 1796141966393,
+      "lastFiredAt": 1797917999810,
+      "recurring": true,
+      "createdBySessionId": "9bb7a4bd-a482-4f4a-82ea-39f826cda141",
+      "createdByPid": 6312,
+      "createdByProcStart": "134406580775372790",
+      "createdInProject": "C:\\Users\\deepa\\Downloads\\halfscoop-agent",
+      "createdUnderSignIn": "none",
+      "maxAgeMs": 2592000000
+    },
+    {
+      "id": "ab8e4c64",
+      "cron": "30 9 * * *",
+      "prompt": "Daily Video Creation Routine - Half Scoop Reels\n\nGenerate 3 Instagram Reels daily for Half Scoop gym supplements:\n\n1. Select rotating topic based on day of week\n2. Run /ig-reel-agent with the topic\n3. Generate hook options using hooks.json formulas  \n4. Create script with proper timing (15-45 seconds)\n5. Generate voice narration using ElevenLabs Roger voice (CwhRBWXzGAHq8TQ4Fs17)\n6. Render MP4 with baked audio\n7. Place output files in out/ directory\n8. Output summary of generated reels\n\nDaily topic rotation:\n- Monday: Supplement stack recommendations\n- Tuesday: Exercise form tutorials\n- Wednesday: Product comparisons\n- Thursday: Supplement selection guides\n- Friday: Exercise flow/technique\n- Saturday: Mixed fitness content\n- Sunday: Recap or planning\n\nRequirements: ELEVENLABS_API_KEY in environment",
+      "createdAt": 1796142230158,
+      "lastFiredAt": 1797917999810,
+      "recurring": true,
+      "createdBySessionId": "9bb7a4bd-a482-4f4a-82ea-39f826cda141",
+      "createdByPid": 6312,
+      "createdByProcStart": "134406580775372790",
+      "createdInProject": "C:\\Users\\deepa\\Downloads\\halfscoop-agent",
+      "createdUnderSignIn": "none",
+      "maxAgeMs": 2592000000
+    }
+  ]
+}
