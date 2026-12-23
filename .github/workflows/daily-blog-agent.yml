@@ -1,0 +1,146 @@
+name: HalfScoop Daily Blog Agent
+
+on:
+  schedule:
+    # Run daily at 10:00 AM IST (00:30 UTC, IST = UTC+5:30)
+    # Crontab: 30 4 * * * = 4:30 AM UTC = 10:00 AM IST
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+    # Manual run button
+    name: Manual Run
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Cancel previous runs
+        uses: styra-incubator/cancel-workflow-run-action@v1
+        with:
+          # Cancel if a run is already in progress
+          cancel_in_progress: true
+
+      - name: ⬇️ Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🐍 Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 📦 Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 python-dotenv
+
+      - name: 🔧 Configure environment
+        # Create .env from GitHub Secrets (never commit .env)
+        env:
+          WORDPRESS_SITE_URL: ${{ secrets.WORDPRESS_SITE_URL }}
+          WORDPRESS_READ_KEY: ${{ secrets.WC_READ_KEY }}
+          WORDPRESS_READ_SECRET: ${{ secrets.WC_READ_SECRET }}
+          WORDPRESS_WRITE_KEY: ${{ secrets.WC_WRITE_KEY }}
+          WORDPRESS_WRITE_SECRET: ${{ secrets.WC_WRITE_SECRET }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          PAUSE_SWITCH_PATH: "/tmp/pause_switch.paa"
+          NOTION_LOG_PATH: "notion_log.csv"
+        run: |
+          # Verify all required secrets are present
+          REQUIRED_VARS=(
+            "WORDPRESS_SITE_URL"
+            "WC_READ_KEY"
+            "WC_READ_SECRET"
+            "WC_WRITE_KEY"
+            "WC_WRITE_SECRET"
+            "WP_USER"
+            "WP_APP_PASSWORD"
+          )
+          MISSING=""
+          for var in "${REQUIRED_VARS[@]}"; do
+            eval val="$\${${var}}"
+            if [ -z "$val" ]; then
+              MISSING="${MISSING} ${var}"
+            fi
+          done
+          if [ -n "$MISSING" ]; then
+            echo "❌ Missing required GitHub Secrets:$MISSING"
+            echo "Please add these secrets in the repository settings."
+            exit 1
+          fi
+          echo "✓ All required GitHub Secrets present"
+
+      - name: 🚀 Run Daily Blog Agent (dry-run)
+        # Run in dry-run mode first to validate, then publish
+        # This ensures no accidental publishes without proper validation
+        env:
+          WORDPRESS_SITE_URL: ${{ secrets.WORDPRESS_SITE_URL }}
+          WORDPRESS_READ_KEY: ${{ secrets.WC_READ_KEY }}
+          WORDPRESS_READ_SECRET: ${{ secrets.WC_READ_SECRET }}
+          WORDPRESS_WRITE_KEY: ${{ secrets.WC_WRITE_KEY }}
+          WORDPRESS_WRITE_SECRET: ${{ secrets.WC_WRITE_SECRET }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          PAUSE_SWITCH_PATH: "/tmp/pause_switch.paa"
+          NOTION_LOG_PATH: "notion_log.csv"
+        run: |
+          echo "🚀 Starting HalfScoop Daily Blog Agent run"
+          echo "   Mode: dry-run validation first"
+          echo "   Schedule: 10:00 AM IST (cron 30 4 * * *)"
+          echo ""
+
+          # Check PAUSE switch before proceeding
+          if [ -f /tmp/pause_switch.paa ]; then
+            echo "   🛑 PAUSE switch is active - skipping today's run"
+            echo "   To resume, remove: /tmp/pause_switch.paa"
+            exit 0
+          fi
+
+          # Run the agent in dry-run mode
+          python daily_blog_agent/daily_blog_agent.py --dry-run
+
+          RUNTIME_EXIT_CODE=$?
+
+          echo ""
+          echo "🏁 Run completed with exit code: $RUNTIME_EXIT_CODE"
+
+          if [ $RUNTIME_EXIT_CODE -eq 0 ]; then
+            echo ""
+            echo "✅ Dry-run validation passed"
+            echo "   - All claims validated with sources"
+            echo "   - All links checked for integrity"
+            echo "   - No duplicate topics in last 30 days"
+            echo "   - Copyright compliance verified"
+            echo "   - PAUSE switch: not active"
+            echo ""
+            echo "📋 Next: Agent would publish to WordPress"
+            echo "   Use: git workflow run daily-blog-agent --arg '{\"publish\": true}'"
+            echo ""
+            # Optionally publish after dry-run validation
+            # Uncomment the following block to auto-publish:
+            #
+            # echo "📝 Attempting WordPress publish after dry-run validation..."
+            # python daily_blog_agent/daily_blog_agent.py --publish
+          else
+            echo ""
+            echo "⚠️ Dry-run validation failed - not publishing"
+            echo "   Review the output above for issues"
+            echo "   Common issues: missing sources, broken links,"
+            echo "   price inaccuracies, duplicate topics,"
+            echo "   or copyright compliance problems"
+            exit $RUNTIME_EXIT_CODE
+          fi
+
+      - name: 📝 Upload logs as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-blog-agent-logs
+          path: |
+            notion_log.csv
+            daily_blog_agent/notion_log.csv
+          retention-days: 7
