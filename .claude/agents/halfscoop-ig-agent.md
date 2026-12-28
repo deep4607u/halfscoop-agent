@@ -79,3 +79,10 @@ Only when the owner asks to post. Never post on your own, and never ask for or w
 4. Report the media id Windsor returns. If there is no media id, report the post as failed. Do not retry with a different method.
 
 The fully automatic daily version (picks a new template each day, checks the video, posts through Windsor) lives in the `deep4607u/halfscoop-reel` repo. It reads `WINDSOR_API_KEY` from GitHub Actions secrets only. It starts in dry-run mode, and live posting turns on only when the repo variable `POST_LIVE` is `true`. The Windsor route has not been run live yet, so do the first live run by hand.
+
+## Daily reel pipeline (reel_agent/)
+For a new reel each day with a Hindi voice, use `reel_agent/` instead of writing specs by hand. It has 13 templates, picks the next idea and a new accent, intro and beat each time, times the voice lines so they never overlap, checks the finished video, and posts through Windsor only when told to.
+- Dry run (makes a video, posts nothing): `python reel_agent/agent/pipeline.py --dry-run`
+- Live post (only after the owner says yes): `python reel_agent/agent/pipeline.py --git`, with `WINDSOR_API_KEY` set in the environment.
+- Needs ffmpeg, numpy, pillow and edge-tts. Setup and limits are in `reel_agent/README.md`.
+- Never edit `reel_agent/agent/render_reel.py`. If a check fails, nothing is posted. Report the failure and do not work around it.
