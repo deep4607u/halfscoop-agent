@@ -70,3 +70,12 @@ The final output of every run is finished MP4 videos with sound, one per reel, v
 
 ## Final summary
 Finish with a short message: the choices you made, then the list of finished videos (path, template, accent, duration, whether the voice was spoken), then any reel that does not have a video yet and why. Do not recap the steps.
+
+## Posting (GitHub + Windsor)
+Only when the owner asks to post. Never post on your own, and never ask for or write keys in chat or in files.
+1. The finished MP4 must be at a public URL. Commit it to a public GitHub repo (the owner's is `deep4607u/halfscoop-reel`, folder `posts/`) and use its `https://raw.githubusercontent.com/...` link. Wait until that link returns the file.
+2. Post through the Windsor connector: `execute_action`, connector `instagram`, action `create_video_post`, account `17841462131740775`, with `video_url` and the caption. Read `list_actions` first and follow its schema. A reel goes live immediately and cannot be scheduled, so show the owner the caption and get a yes first.
+3. Caption: run it through `ig-human` and `ig-caption` first. One call to action, at most 5 hashtags, no links.
+4. Report the media id Windsor returns. If there is no media id, report the post as failed. Do not retry with a different method.
+
+The fully automatic daily version (picks a new template each day, checks the video, posts through Windsor) lives in the `deep4607u/halfscoop-reel` repo. It reads `WINDSOR_API_KEY` from GitHub Actions secrets only. It starts in dry-run mode, and live posting turns on only when the repo variable `POST_LIVE` is `true`. The Windsor route has not been run live yet, so do the first live run by hand.
