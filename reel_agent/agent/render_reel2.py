@@ -13,6 +13,7 @@ NEW TEMPLATES ("type")
           "items":[{"text":"Warm up first","ok":true}, {"text":"Ego lift","ok":false}, ...] (2 to 5)
 Common keys are the same as render_reel.py (title, subtitle, end_title, end_sub, accent, intro, seed, bpm, voiceover).
 """
+import tempfile
 import math
 from PIL import Image
 import render_reel as rr
@@ -281,6 +282,55 @@ def _edge(text, out_wav, tmp, voice):
     return None
 
 
+def _eleven_post(url, headers, body, timeout=90):
+    """One HTTP call to ElevenLabs. Kept separate so tests can replace it. Returns audio bytes."""
+    import urllib.request
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _eleven(text, out_wav, tmp, voice):
+    """ElevenLabs text to speech. The key comes only from the ELEVENLABS_API_KEY environment variable.
+    spec keys: voice_name (a voice id), voice_rate ("-10%" becomes speed 0.9), eleven_model.
+    Every line is cached on disk, so measuring a line and then rendering it costs the credits once."""
+    import hashlib, json as _json, urllib.error
+    key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not key or not voice:
+        return None
+    o = _spec_opts()
+    model = o.get("eleven_model", "eleven_multilingual_v2")
+    try:
+        speed = max(0.7, min(1.2, 1 + float(str(o.get("voice_rate", "+0%")).replace("%", "")) / 100.0))
+    except ValueError:
+        speed = 1.0
+    cache = os.environ.get("REEL_TTS_CACHE") or os.path.join(tempfile.gettempdir(), "reel_tts_cache")
+    os.makedirs(cache, exist_ok=True)
+    h = hashlib.sha256(("|".join([voice, model, "%.2f" % speed, text])).encode("utf-8")).hexdigest()[:24]
+    mp3 = os.path.join(cache, h + ".mp3")
+    if not os.path.exists(mp3):
+        body = _json.dumps({"text": text, "model_id": model,
+                            "voice_settings": {"stability": 0.55, "similarity_boost": 0.75, "speed": speed}}).encode("utf-8")
+        headers = {"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"}
+        url = "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128" % voice
+        try:
+            data = _eleven_post(url, headers, body)
+        except urllib.error.HTTPError as e:
+            sys.stderr.write("elevenlabs failed: HTTP %s %s\n" % (e.code, e.read()[:200].decode(errors="replace")))
+            return None
+        except (urllib.error.URLError, OSError, TimeoutError) as e:
+            sys.stderr.write("elevenlabs failed: %s\n" % type(e).__name__)
+            return None
+        if not data or len(data) < 200:
+            sys.stderr.write("elevenlabs failed: empty audio\n")
+            return None
+        with open(mp3, "wb") as f:
+            f.write(data)
+    if rr.to_wav(mp3, out_wav):
+        return "elevenlabs (%s)" % voice
+    return None
+
+
 def _flite_tempo():
     r = str(_spec_opts().get("voice_rate", "+0%")).replace("%", "")
     try:
@@ -292,6 +342,13 @@ def _flite_tempo():
 def tts_with_flite(text, out_wav, tmp, engine="auto", voice=None):
     """Order: edge-tts (calm settings), then the normal local engines, then ffmpeg's built-in English flite voice.
     The flite fallback is never used for non-English text (it would read it wrongly)."""
+    if engine == "elevenlabs":
+        e = _eleven(text, out_wav, tmp, voice)
+        if e:
+            return e
+        fb = _spec_opts().get("voice_fallback_name")
+        sys.stderr.write("elevenlabs unavailable, falling back to edge-tts (%s)\n" % fb)
+        return _edge(text, out_wav, tmp, fb) if fb else None
     if engine in ("auto", "edge-tts"):
         e = _edge(text, out_wav, tmp, voice)
         if e or engine == "edge-tts":

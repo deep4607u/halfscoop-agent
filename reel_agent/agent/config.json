@@ -1,16 +1,41 @@
 {
-  "account": "@halfscoop_3",
-  "repo": "deep4607u/halfscoop-reel",
-  "branch": "main",
-  "voice": {"engine": "edge-tts", "name": "hi-IN-MadhurNeural", "rate": "-10%", "pitch": "-3Hz", "require": true},
-  "bpm_range": [78, 92],
-  "accents": ["yellow", "orange", "cyan", "lime", "pink"],
-  "intros": ["slide", "zoom", "drop", "typewriter"],
-  "publisher": "windsor",
-  "windsor_account": "17841462131740775",
-  "graph_version": "v25.0",
-  "graph_host": "graph.facebook.com",
-  "publish_wait_seconds": 600,
-  "llm": {"enabled": false, "model": "claude-sonnet-5-5"},
-  "reuse_when_bank_empty": false
+ "account": "@halfscoop_3",
+ "repo": "deep4607u/halfscoop-reel",
+ "branch": "main",
+ "voice": {
+  "engine": "elevenlabs",
+  "name": "CwhRBWXzGAHq8TQ4Fs17",
+  "fallback_name": "hi-IN-MadhurNeural",
+  "eleven_model": "eleven_multilingual_v2",
+  "rate": "-10%",
+  "pitch": "-3Hz",
+  "require": true
+ },
+ "bpm_range": [
+  78,
+  92
+ ],
+ "accents": [
+  "yellow",
+  "orange",
+  "cyan",
+  "lime",
+  "pink"
+ ],
+ "intros": [
+  "slide",
+  "zoom",
+  "drop",
+  "typewriter"
+ ],
+ "publisher": "windsor",
+ "windsor_account": "17841462131740775",
+ "graph_version": "v25.0",
+ "graph_host": "graph.facebook.com",
+ "publish_wait_seconds": 600,
+ "llm": {
+  "enabled": false,
+  "model": "claude-sonnet-5-5"
+ },
+ "reuse_when_bank_empty": false
 }

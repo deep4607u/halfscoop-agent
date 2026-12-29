@@ -1,5 +1,4 @@
-# Reel agent (daily Hindi-voice reels, 13 templates, checks, Windsor posting)
-> Copied from deep4607u/halfscoop-reel. That repo runs the daily GitHub Actions job; this copy is for use from Claude Code. Do not enable a second schedule here, or reels would post twice.
+> Copy of deep4607u/halfscoop-reel for use from Claude Code. That repo runs the daily GitHub Actions job. Do not enable a second schedule here, or reels would post twice.
 
 # halfscoop_3 reel agent
 
@@ -51,3 +50,11 @@ at most 5 hashtags, one call to action, items of 8 words or fewer, title length 
 - Content is generic fitness education written by an AI. Check the ideas you care about. It is not medical advice.
 - GitHub pauses scheduled workflows after 60 days with no repository activity; the agent's own daily commit prevents that.
 - Instagram limits API posts per 24 hours; the agent checks the limit first.
+
+## ElevenLabs voice (optional, recommended)
+`agent/config.json` uses `"engine": "elevenlabs"`. Add the secret `ELEVENLABS_API_KEY` in GitHub (Settings, Secrets and variables, Actions). The key is read only from that secret and never written to any file or log.
+- Voice: `name` is an ElevenLabs voice id (now `CwhRBWXzGAHq8TQ4Fs17`). Change it to any voice you have access to. Model `eleven_multilingual_v2`.
+- If ElevenLabs fails or the key is missing, the agent falls back to the free Hindi voice (`fallback_name`) and writes which engine spoke into the post record.
+- Each line is cached during a run, so a line costs credits once. Check your ElevenLabs plan credits: a reel uses a few hundred characters.
+- Tested with mock HTTP only. It has never called the real ElevenLabs server.
+- More templates: `render_reel4.py` (quiz, clock, calendar) and `styled.py` (lo-fi and trap music) are included but not yet wired into the daily picker.

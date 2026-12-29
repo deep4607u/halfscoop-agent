@@ -40,6 +40,12 @@ def poll_draw(img, d, t, spec, D, es, st):
         sz = fit_text(d, nm, 88, 430)
         d.text(((x0 + x1) / 2 + dx, top + 90), nm, font=font(sz), fill=mix(BG, WHITE, a), anchor="mm")
         p = ease((t - reveal) / 2.2)
+        if o.get("pct") is None:  # no real numbers: comment vote, no invented percentages
+            pulse = 0.5 + 0.5 * math.sin(t * 5 + side * 3.1)
+            d.text(((x0 + x1) / 2 + dx, top + 230), "?", font=font(190), fill=mix(BG, col, a), anchor="mm")
+            d.text(((x0 + x1) / 2 + dx, (top + bot) / 2 + 90), "COMMENT", font=font(70), fill=mix(BG, col, a * (0.55 + 0.45 * pulse)), anchor="mm")
+            d.text(((x0 + x1) / 2 + dx, (top + bot) / 2 + 170), nm if len(nm) < 9 else "YOURS", font=font(70), fill=mix(BG, col, a * (0.55 + 0.45 * pulse)), anchor="mm")
+            continue
         pct = float(o["pct"])
         bar_bot, bar_max = bot - 40, bot - top - 340
         bh = bar_max * pct / 100.0 * p

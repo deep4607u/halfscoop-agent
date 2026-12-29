@@ -89,7 +89,9 @@ def make_synth(cfg, stub=False):
     import render_reel as rr
     import render_reel2  # noqa  (patches rr.tts with calm edge-tts settings)
     tmp = tempfile.mkdtemp(prefix="voice")
-    os.environ["REEL_SPEC_OPTS"] = json.dumps({"voice_rate": cfg["voice"]["rate"], "voice_pitch": cfg["voice"]["pitch"]})
+    os.environ["REEL_SPEC_OPTS"] = json.dumps({"voice_rate": cfg["voice"]["rate"], "voice_pitch": cfg["voice"]["pitch"],
+                                               "voice_fallback_name": cfg["voice"].get("fallback_name"),
+                                               "eleven_model": cfg["voice"].get("eleven_model", "eleven_multilingual_v2")})
 
     def synth(text):
         out = os.path.join(tmp, "l%d.wav" % (abs(hash(text)) % 10 ** 9))
@@ -174,7 +176,9 @@ def build_spec(idea, style, cfg, synth):
     spec = json.loads(json.dumps(idea["spec"]))
     spec.update({"type": idea["template"], "accent": style["accent"], "intro": style["intro"], "seed": style["seed"],
                  "bpm": style["bpm"], "voice_engine": cfg["voice"]["engine"], "voice_name": cfg["voice"]["name"],
-                 "voice_rate": cfg["voice"]["rate"], "voice_pitch": cfg["voice"]["pitch"]})
+                 "voice_rate": cfg["voice"]["rate"], "voice_pitch": cfg["voice"]["pitch"],
+                 "voice_fallback_name": cfg["voice"].get("fallback_name"),
+                 "eleven_model": cfg["voice"].get("eleven_model", "eleven_multilingual_v2")})
     return plan_voice(idea, spec, synth)
 
 
