@@ -1,6 +1,6 @@
 """Give each reel its own music and sound-effect character.
 
-usage: python styled.py lofi|trap spec.json out.mp4 [--preview ...]
+usage: python styled.py lofi|trap|classic spec.json out.mp4 [--preview ...]
   lofi: warm chords, soft half-time kick, bright airy effects (calm, flowing)
   trap: 808 bass, hat rolls, claps, low gritty effects (hard, punchy)
 """
@@ -8,6 +8,7 @@ import os, sys, tempfile
 import numpy as np
 import render_reel as rr
 import render_reel3  # registers every template and the voice wrapper
+import render_reel4  # registers quiz, clock, calendar
 
 SR = rr.SR
 
@@ -134,6 +135,10 @@ def main():
     rest = sys.argv[4:]
     import json
     spec = json.load(open(spec_path))
+    if style == "classic":
+        sys.argv = ["render", spec_path, out_path] + rest
+        render_reel3.rr.main()
+        return
     D = float(spec["duration"])
     bpm = float(spec["bpm"])
     seed = int(spec.get("seed", 1))

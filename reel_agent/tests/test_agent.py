@@ -22,16 +22,19 @@ def test_all_templates_covered_by_the_bank():
 
 
 def test_picker_never_repeats_template_and_skips_real_data_ideas():
+    import copy
+    ideas = copy.deepcopy(IDEAS)
+    ideas.append(dict(copy.deepcopy(IDEAS[0]), id="needs_numbers", needs_real_data=True))
     state, seq = {"posts": []}, []
     while True:
-        i = pipeline.pick_idea(IDEAS, state, CFG)
+        i = pipeline.pick_idea(ideas, state, CFG)
         if not i:
             break
         seq.append(i)
         state["posts"].append({"id": i["id"], "template": i["template"], "status": "rendered"})
-    assert len(seq) == len([x for x in IDEAS if not x.get("needs_real_data")])
+    assert len(seq) == len([x for x in ideas if not x.get("needs_real_data")])
     assert all(a["template"] != b["template"] for a, b in zip(seq, seq[1:]))
-    assert "poll_squat_dead" not in [s["id"] for s in seq]
+    assert "needs_numbers" not in [s["id"] for s in seq]
 
 
 def test_failed_posts_do_not_use_up_an_idea():

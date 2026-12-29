@@ -492,17 +492,16 @@
   {
    "id": "poll_squat_dead",
    "template": "poll",
-   "needs_real_data": true,
    "spec": {
     "title": "SQUAT OR DEADLIFT?",
     "subtitle": "PICK ONE.",
     "left": {
      "name": "SQUAT",
-     "pct": 0
+     "pct": null
     },
     "right": {
      "name": "DEADLIFT",
-     "pct": 0
+     "pct": null
     },
     "end_title": "COMMENT YOURS.",
     "end_sub": "NO FENCE SITTING."
@@ -514,15 +513,162 @@
       "स्क्वाट या डेडलिफ़्ट?"
      ],
      [
-      4.6,
-      "नतीजे देखिए।"
+      3.2,
+      "पूरे साल सिर्फ़ एक लिफ़्ट। कौन सी चुनेंगे?"
      ]
     ],
-    "outro": "आप क्या चुनेंगे?"
+    "outro": "कमेंट कीजिए।"
    },
-   "caption": "Squat or deadlift? Here are the results of my Story poll.\n\nComment your pick.\n\n#squat #deadlift #gymtips #halfscoop",
+   "caption": "Squat or deadlift: you get 1 lift for the next 12 months.\n\nStrength, size, back pain, time in the gym, all of it counts when you pick. Comment SQUAT or DEADLIFT below.\n\n#squat #deadlift #gymtips #halfscoop",
    "keywords": [
     "squat or deadlift"
+   ]
+  },
+  {
+   "id": "quiz_legs",
+   "template": "quiz",
+   "spec": {
+    "title": "GYM QUIZ",
+    "subtitle": "3 SECONDS TO ANSWER.",
+    "question": "Which move trains the most leg muscles at once?",
+    "options": [
+     "Leg extension",
+     "Barbell squat",
+     "Calf raise"
+    ],
+    "answer": 1,
+    "why": "Squats work many muscles at once.",
+    "end_title": "SAVE THIS.",
+    "end_sub": "QUIZ YOUR GYM FRIEND."
+   },
+   "voice": {
+    "timed": [
+     [
+      0.8,
+      "कौन सी एक्सरसाइज़ एक साथ सबसे ज़्यादा पैर की मसल्स चलाती है? तीन सेकंड।"
+     ],
+     [
+      3.4,
+      "लेग एक्सटेंशन, बारबेल स्क्वाट, या काफ़ रेज़?"
+     ],
+     [
+      7.2,
+      "जवाब, बारबेल स्क्वाट। स्क्वाट एक साथ कई मसल्स चलाता है।"
+     ]
+    ],
+    "outro": "आपने क्या चुना?"
+   },
+   "caption": "Quiz: which move trains the most leg muscles at once? Leg extension, barbell squat or calf raise.\n\nSettle it before your next leg day. Comment your answer below.\n\n#legday #squat #gymquiz #halfscoop",
+   "keywords": [
+    "leg day",
+    "barbell squat"
+   ]
+  },
+  {
+   "id": "clock_gymday",
+   "template": "clock",
+   "spec": {
+    "title": "MY GYM DAY CLOCK",
+    "subtitle": "AN EXAMPLE DAY.",
+    "blocks": [
+     {
+      "from": 6,
+      "to": 7,
+      "label": "WAKE + WATER"
+     },
+     {
+      "from": 8,
+      "to": 9,
+      "label": "BREAKFAST"
+     },
+     {
+      "from": 13,
+      "to": 14,
+      "label": "LUNCH"
+     },
+     {
+      "from": 18,
+      "to": 19.5,
+      "label": "TRAIN"
+     },
+     {
+      "from": 22,
+      "to": 24,
+      "label": "SLEEP"
+     }
+    ],
+    "end_title": "BUILD YOUR DAY.",
+    "end_sub": "SAVE THIS."
+   },
+   "voice": {
+    "timed": [
+     [
+      0.8,
+      "मेरा जिम वाला दिन, पाँच हिस्सों में।"
+     ],
+     [
+      3.2,
+      "सुबह छह बजे, पानी।"
+     ],
+     [
+      4.5,
+      "आठ बजे, नाश्ता।"
+     ],
+     [
+      6.0,
+      "एक बजे, लंच।"
+     ],
+     [
+      7.9,
+      "शाम छह बजे, ट्रेनिंग।"
+     ],
+     [
+      9.4,
+      "रात दस बजे, नींद।"
+     ]
+    ],
+    "outro": "अपना दिन बनाइए।"
+   },
+   "caption": "An example gym day in 5 blocks: water at 6, breakfast at 8, lunch at 1, training at 6 pm and sleep at 10.\n\nBuild your own daily routine around your schedule. Save this.\n\n#gymroutine #dailyroutine #gymtips #halfscoop",
+   "keywords": [
+    "gym day",
+    "daily routine"
+   ]
+  },
+  {
+   "id": "calendar_30",
+   "template": "calendar",
+   "spec": {
+    "title": "30 DAYS",
+    "subtitle": "SHOW UP EVERY DAY.",
+    "days": 30,
+    "cols": 6,
+    "unit": "DAY",
+    "goal": "ONE WORKOUT A DAY",
+    "end_title": "START DAY 1.",
+    "end_sub": "TODAY."
+   },
+   "voice": {
+    "timed": [
+     [
+      0.8,
+      "तीस दिन, दस सेकंड में।"
+     ],
+     [
+      5.6,
+      "पंद्रहवाँ दिन।"
+     ],
+     [
+      9.8,
+      "तीसवाँ दिन। हो गया।"
+     ]
+    ],
+    "outro": "आज से दिन एक।"
+   },
+   "caption": "A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop",
+   "keywords": [
+    "30 day challenge",
+    "workout challenge"
    ]
   }
  ]

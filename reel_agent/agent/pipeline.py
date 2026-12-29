@@ -78,7 +78,8 @@ def pick_style(cfg, state, idea):
     intros = [a for a in cfg["intros"] if a != last_intro]
     lo, hi = cfg["bpm_range"]
     return {"accent": accs[h % len(accs)], "intro": intros[(h >> 8) % len(intros)], "seed": 1000 + (h % 90000),
-            "bpm": lo + (h >> 16) % (hi - lo + 1)}
+            "bpm": lo + (h >> 16) % (hi - lo + 1),
+            "music": [m for m in ("lofi", "trap", "classic") if m != (posts[-1].get("music") if posts else None)][(h >> 4) % 2]}
 
 
 # ------------------------------------------------------------------ voice and timing
@@ -175,7 +176,7 @@ def plan_voice(idea, spec, synth):
 def build_spec(idea, style, cfg, synth):
     spec = json.loads(json.dumps(idea["spec"]))
     spec.update({"type": idea["template"], "accent": style["accent"], "intro": style["intro"], "seed": style["seed"],
-                 "bpm": style["bpm"], "voice_engine": cfg["voice"]["engine"], "voice_name": cfg["voice"]["name"],
+                 "bpm": style["bpm"], "music_style": style.get("music", "classic"), "voice_engine": cfg["voice"]["engine"], "voice_name": cfg["voice"]["name"],
                  "voice_rate": cfg["voice"]["rate"], "voice_pitch": cfg["voice"]["pitch"],
                  "voice_fallback_name": cfg["voice"].get("fallback_name"),
                  "eleven_model": cfg["voice"].get("eleven_model", "eleven_multilingual_v2")})
@@ -190,7 +191,7 @@ def render(spec, out_mp4, workdir):
     font = os.path.join(HERE, "fonts", "Anton-Regular.ttf")
     if os.path.exists(font):
         env["REEL_FONT"] = font
-    r = subprocess.run([sys.executable, os.path.join(HERE, "render_reel3.py"), sp, out_mp4],
+    r = subprocess.run([sys.executable, os.path.join(HERE, "styled.py"), spec.get("music_style", "classic"), sp, out_mp4],
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
     notes = [l[5:].strip() for l in r.stdout.splitlines() if l.startswith("note:")]
     if r.returncode != 0 or not os.path.exists(out_mp4):
@@ -291,7 +292,7 @@ def run(args, cfg=None, ideas=None, state=None, synth=None, http=instagram._http
     problems = check_video(out, spec, cfg["voice"]["require"] and not stub, notes)
     errs, warns = lint.lint_caption(idea["caption"], idea.get("keywords", []))
     problems += ["caption: " + e for e in errs]
-    entry = {"id": idea["id"], "template": idea["template"], "accent": style["accent"], "intro": style["intro"],
+    entry = {"id": idea["id"], "template": idea["template"], "accent": style["accent"], "intro": style["intro"], "music": style.get("music"),
              "file": "posts/" + fname, "time": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
              "duration": spec["duration"], "notes": notes, "warnings": warns}
     if problems:

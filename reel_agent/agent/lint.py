@@ -7,7 +7,7 @@ TEMPLATES = {
     "versus": {}, "tips": {"items": (2, 5)}, "myth": {"items": (1, 3)}, "timer": {"points": (1, 3)},
     "form": {}, "tier": {"items": (2, 6)}, "week": {"days": (3, 7)}, "growth": {"bars": (2, 6)},
     "dodont": {"items": (2, 5)}, "poll": {}, "ladder": {"items": (3, 5)}, "barbell": {"plates": (1, 7)},
-    "checklist": {"items": (3, 6)},
+    "checklist": {"items": (3, 6)}, "quiz": {"options": (3, 3)}, "clock": {"blocks": (2, 5)}, "calendar": {},
 }
 LIMITS = {"title": 24, "subtitle": 28, "end_title": 16, "end_sub": 28}
 

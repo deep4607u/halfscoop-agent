@@ -120,12 +120,42 @@ add(id="checklist_prelift", template="checklist", spec={
     caption="A pre-lift checklist: light warm-up sets, safety pins set, water nearby, your training log open and your phone on silent.\n\nSave this before your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop",
     keywords=["gym checklist", "warm-up sets"])
 
-add(id="poll_squat_dead", template="poll", needs_real_data=True, spec={
-    "title": "SQUAT OR DEADLIFT?", "subtitle": "PICK ONE.", "left": {"name": "SQUAT", "pct": 0},
-    "right": {"name": "DEADLIFT", "pct": 0}, "end_title": "COMMENT YOURS.", "end_sub": "NO FENCE SITTING."},
-    voice={"timed": [[0.6, "स्क्वाट या डेडलिफ़्ट?"], [4.6, "नतीजे देखिए।"]], "outro": "आप क्या चुनेंगे?"},
-    caption="Squat or deadlift? Here are the results of my Story poll.\n\nComment your pick.\n\n#squat #deadlift #gymtips #halfscoop",
+add(id="poll_squat_dead", template="poll", spec={
+    "title": "SQUAT OR DEADLIFT?", "subtitle": "PICK ONE.", "left": {"name": "SQUAT", "pct": None},
+    "right": {"name": "DEADLIFT", "pct": None}, "end_title": "COMMENT YOURS.", "end_sub": "NO FENCE SITTING."},
+    voice={"timed": [[0.6, "स्क्वाट या डेडलिफ़्ट?"], [3.2, "पूरे साल सिर्फ़ एक लिफ़्ट। कौन सी चुनेंगे?"]], "outro": "कमेंट कीजिए।"},
+    caption="Squat or deadlift: you get 1 lift for the next 12 months.\n\nStrength, size, back pain, time in the gym, all of it counts when you pick. Comment SQUAT or DEADLIFT below.\n\n#squat #deadlift #gymtips #halfscoop",
     keywords=["squat or deadlift"])
+
+add(id="quiz_legs", template="quiz", spec={
+    "title": "GYM QUIZ", "subtitle": "3 SECONDS TO ANSWER.",
+    "question": "Which move trains the most leg muscles at once?",
+    "options": ["Leg extension", "Barbell squat", "Calf raise"], "answer": 1,
+    "why": "Squats work many muscles at once.",
+    "end_title": "SAVE THIS.", "end_sub": "QUIZ YOUR GYM FRIEND."},
+    voice={"timed": [[0.8, "कौन सी एक्सरसाइज़ एक साथ सबसे ज़्यादा पैर की मसल्स चलाती है? तीन सेकंड।"],
+                     [3.4, "लेग एक्सटेंशन, बारबेल स्क्वाट, या काफ़ रेज़?"],
+                     [7.2, "जवाब, बारबेल स्क्वाट। स्क्वाट एक साथ कई मसल्स चलाता है।"]],
+           "outro": "आपने क्या चुना?"},
+    caption="x", keywords=["leg day"])
+
+add(id="clock_gymday", template="clock", spec={
+    "title": "MY GYM DAY CLOCK", "subtitle": "AN EXAMPLE DAY.",
+    "blocks": [{"from": 6, "to": 7, "label": "WAKE + WATER"}, {"from": 8, "to": 9, "label": "BREAKFAST"},
+               {"from": 13, "to": 14, "label": "LUNCH"}, {"from": 18, "to": 19.5, "label": "TRAIN"},
+               {"from": 22, "to": 24, "label": "SLEEP"}],
+    "end_title": "BUILD YOUR DAY.", "end_sub": "SAVE THIS."},
+    voice={"timed": [[0.8, "मेरा जिम वाला दिन, पाँच हिस्सों में।"], [3.2, "सुबह छह बजे, पानी।"], [4.5, "आठ बजे, नाश्ता।"],
+                     [6.0, "एक बजे, लंच।"], [7.9, "शाम छह बजे, ट्रेनिंग।"], [9.4, "रात दस बजे, नींद।"]],
+           "outro": "अपना दिन बनाइए।"},
+    caption="x", keywords=["gym day"])
+
+add(id="calendar_30", template="calendar", spec={
+    "title": "30 DAYS", "subtitle": "SHOW UP EVERY DAY.", "days": 30, "cols": 6, "unit": "DAY",
+    "goal": "ONE WORKOUT A DAY", "end_title": "START DAY 1.", "end_sub": "TODAY."},
+    voice={"timed": [[0.8, "तीस दिन, दस सेकंड में।"], [5.6, "पंद्रहवाँ दिन।"], [9.8, "तीसवाँ दिन। हो गया।"]],
+           "outro": "आज से दिन एक।"},
+    caption="x", keywords=["30 day challenge"])
 
 CAP = {
  "tips_pushup": ("3 push-up tips: hands under your shoulders, a straight body line, and a slow lower.\n\nFilm a set from the side to check your push-up form. Save this for your next push-up day.\n\n#pushups #pushuptips #gymtips #halfscoop", ["push-up tips", "push-up form"]),
@@ -137,6 +167,9 @@ CAP = {
  "growth_pushups": ("An example of weekly wins adding up: 8 push-ups in week 1 and 13 by week 4. Example only, not a promise.\n\nProgressive overload can be this small. Log your reps and save this.\n\n#pushups #progressiveoverload #gymtips #halfscoop", ["push-ups", "progressive overload"]),
  "dodont_squat": ("Squat dos and don'ts: brace, control the way down, keep your heels planted, do not rush the bottom.\n\nGood squat form and squat tips start with a strict set. Save this for leg day.\n\n#squat #squattips #gymtips #halfscoop", ["squat tips", "squat form"]),
  "ladder_pushup": ("A push-up progression: wall, incline, knee, full and slow push-ups.\n\nFind your step in this push-up progression and climb one rung at a time. Save this.\n\n#pushupprogression #pushups #gymtips #halfscoop", ["push-up progression", "push-ups"]),
+ "quiz_legs": ("Quiz: which move trains the most leg muscles at once? Leg extension, barbell squat or calf raise.\n\nSettle it before your next leg day. Comment your answer below.\n\n#legday #squat #gymquiz #halfscoop", ["leg day", "barbell squat"]),
+ "clock_gymday": ("An example gym day in 5 blocks: water at 6, breakfast at 8, lunch at 1, training at 6 pm and sleep at 10.\n\nBuild your own daily routine around your schedule. Save this.\n\n#gymroutine #dailyroutine #gymtips #halfscoop", ["gym day", "daily routine"]),
+ "calendar_30": ("A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop", ["30 day challenge", "workout challenge"]),
  "checklist_prelift": ("A pre-lift gym checklist: warm-up sets, safety pins set, water nearby, log open, phone silent.\n\nRun this checklist before your first set. Save this for your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop", ["gym checklist", "warm-up sets"]),
 }
 for i in I:
