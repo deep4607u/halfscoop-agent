@@ -9,3 +9,4 @@ The owner (halfscoop_3) adds rules here by talking to Claude. Read this file bef
 5. Never invent numbers. A poll shows no percentages unless they are real.
 6. Nothing is posted unless the owner asked for it. Posting goes through Windsor, and the first time a route is used the owner runs it by hand.
 7. Covers: use a clear frame where all the content is visible; Instagram cannot change a cover after posting, so set it when posting.
+8. Voice style (2026-12-30): natural and conversational, never slow or dramatic. Hinglish: easy spoken Hindi mixed with plain English gym words (warm-up, sets, form, step). No heavy or formal Hindi words. Config rate is +8% and pitch +0Hz.

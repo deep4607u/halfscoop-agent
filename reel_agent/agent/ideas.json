@@ -22,15 +22,15 @@
    "voice": {
     "pairs": [
      [
-      "पसीना आया मतलब चर्बी जली।",
-      "पसीना सिर्फ़ शरीर को ठंडा करता है।"
+      "पसीना आया मतलब fat जला?",
+      "नहीं, पसीना बस body को cool करता है।"
      ],
      [
-      "वज़न उठाने से जल्दी भारी हो जाते हैं।",
-      "मसल बनने में महीनों लगते हैं।"
+      "Weights से जल्दी bulky हो जाते हैं?",
+      "Muscle बनने में months लगते हैं।"
      ]
     ],
-    "outro": "क्या आप भी यही मानते थे?"
+    "outro": "आप भी यही मानते थे ना?"
    },
    "caption": "Two gym myths, sorted. Sweat is how your body cools down, not a fat meter.\n\nBuilding visible muscle takes months of steady training, so these fitness tips come down to patience. Which myth did you believe longest? Comment MYTH.\n\n#gymmyths #fitnesstips #gymtips #halfscoop",
    "keywords": [
@@ -56,18 +56,18 @@
     "timed": [
      [
       0.9,
-      "हाथ कंधों के नीचे रखिए।"
+      "Hands कंधों के नीचे रखिए।"
      ],
      [
       2.6,
-      "शरीर एक सीधी लाइन में।"
+      "Body एक straight line में।"
      ],
      [
       4.3,
-      "नीचे आते समय कंट्रोल रखिए।"
+      "नीचे slow जाइए, control में।"
      ]
     ],
-    "outro": "आपका पुश-अप फ़ॉर्म कैसा है?"
+    "outro": "आपका push-up form कैसा है?"
    },
    "caption": "3 push-up tips: hands under your shoulders, a straight body line, and a slow lower.\n\nFilm a set from the side to check your push-up form. Save this for your next push-up day.\n\n#pushups #pushuptips #gymtips #halfscoop",
    "keywords": [
@@ -111,14 +111,14 @@
     "timed": [
      [
       0.6,
-      "सेट लिखते हैं या नहीं? देखिए।"
+      "Sets log करते हैं? देखिए।"
      ],
      [
       7.0,
-      "जो लिखता है, उसे अगला टारगेट पता होता है।"
+      "जो log करता है, उसे next target पता होता है।"
      ]
     ],
-    "outro": "हर सेट लिखिए।"
+    "outro": "आप हर set log करते हैं?"
    },
    "caption": "Do you log your sets? Writing down last week's reps shows you what to beat today.\n\nA simple workout log keeps progressive overload honest. Save this and log your next set.\n\n#workoutlog #progressiveoverload #gymtips #halfscoop",
    "keywords": [
@@ -145,11 +145,11 @@
    },
    "voice": {
     "points": [
-     "ग्लूट्स टाइट रखिए।",
-     "शरीर एक सीधी लाइन में।",
-     "साँस लेते रहिए।"
+     "Glutes tight रखिए।",
+     "Body एक straight line में।",
+     "Breathing मत रोकिए।"
     ],
-    "outro": "आप कितनी देर टिक पाते हैं?"
+    "outro": "आप कितनी देर hold कर पाते हैं?"
    },
    "caption": "A plank hold countdown: squeeze your glutes, keep one line and keep breathing.\n\nThis core workout is simple, so time your next plank. Save this.\n\n#plank #corestrength #gymtips #halfscoop",
    "keywords": [
@@ -179,14 +179,14 @@
     "timed": [
      [
       0.6,
-      "स्क्वाट फ़ॉर्म चेक। गलत बनाम सही।"
+      "Squat form check। Wrong बनाम right।"
      ],
      [
       7.0,
-      "पैर ज़मीन पर, सीना ऊपर।"
+      "Feet flat, chest ऊपर।"
      ]
     ],
-    "outro": "आपकी एड़ियाँ ज़मीन पर रहती हैं?"
+    "outro": "आपकी heels ground पर रहती हैं?"
    },
    "caption": "Squat form check: heels lifting and chest folding, versus feet flat and chest tall.\n\nFilm your next set from the side for better squat tips. Comment SQUAT if you want a bracing breakdown.\n\n#squat #squatform #gymtips #halfscoop",
    "keywords": [
@@ -227,13 +227,13 @@
    },
    "voice": {
     "items": [
-     "वर्कआउट लिखना। एस।",
-     "भरपूर नींद। एस।",
-     "वार्म-अप सेट। ए।",
-     "कार्डियो फ़िनिशर। बी।",
-     "रोज़ मैक्स लगाना। सी।"
+     "Workout log करना। S।",
+     "पूरी नींद। S।",
+     "Warm-up sets। A।",
+     "Cardio finisher। B।",
+     "रोज़ max लगाना। C।"
     ],
-    "outro": "आप क्या मानते हैं?"
+    "outro": "आपकी S tier habit कौन सी है?"
    },
    "caption": "My gym habits tier list: logging and sleep are S, warm-up sets A, cardio finisher B, daily maxing C.\n\nThis gym tier list is my opinion. Comment your S tier habit.\n\n#gymhabits #gymtierlist #gymtips #halfscoop",
    "keywords": [
@@ -282,15 +282,15 @@
    },
    "voice": {
     "items": [
-     "सोमवार, ऊपरी शरीर।",
-     "मंगलवार, निचला शरीर।",
-     "बुधवार, आराम।",
-     "गुरुवार, ऊपरी शरीर।",
-     "शुक्रवार, निचला शरीर।",
-     "शनिवार, आराम।",
-     "रविवार, आराम।"
+     "Monday, upper body।",
+     "Tuesday, lower body।",
+     "Wednesday, rest।",
+     "Thursday, upper body।",
+     "Friday, lower body।",
+     "Saturday, rest।",
+     "Sunday, rest।"
     ],
-    "outro": "आप हफ़्ते में कितने दिन ट्रेन करते हैं?"
+    "outro": "आप हफ़्ते में कितने दिन train करते हैं?"
    },
    "caption": "An upper lower split week: upper Monday, lower Tuesday, rest Wednesday, repeat Thursday and Friday.\n\nThis workout split keeps weekends free for rest. Save this week for your next program.\n\n#upperlower #workoutsplit #gymtips #halfscoop",
    "keywords": [
@@ -328,12 +328,12 @@
    },
    "voice": {
     "items": [
-     "पहला हफ़्ता। आठ।",
-     "दूसरा हफ़्ता। दस।",
-     "तीसरा हफ़्ता। ग्यारह।",
-     "चौथा हफ़्ता। तेरह।"
+     "Week one, eight।",
+     "Week two, ten।",
+     "Week three, eleven।",
+     "Week four, thirteen।"
     ],
-    "outro": "यह सिर्फ़ उदाहरण है। आप कितने रेप्स जोड़ेंगे?"
+    "outro": "ये बस एक example है। आप कितने reps add करेंगे?"
    },
    "caption": "An example of weekly wins adding up: 8 push-ups in week 1 and 13 by week 4. Example only, not a promise.\n\nProgressive overload can be this small. Log your reps and save this.\n\n#pushups #progressiveoverload #gymtips #halfscoop",
    "keywords": [
@@ -370,12 +370,12 @@
    },
    "voice": {
     "items": [
-     "करें। पहले कोर टाइट कीजिए।",
-     "न करें। एड़ियाँ उठाना।",
-     "करें। नीचे आते समय कंट्रोल।",
-     "न करें। नीचे से जल्दबाज़ी।"
+     "Do। पहले core tight कीजिए।",
+     "Don't। Heels उठाना।",
+     "Do। नीचे जाते time control।",
+     "Don't। Bottom पर जल्दी करना।"
     ],
-    "outro": "आपका स्क्वाट कितना सख़्त है?"
+    "outro": "आपका squat कितना strict है?"
    },
    "caption": "Squat dos and don'ts: brace, control the way down, keep your heels planted, do not rush the bottom.\n\nGood squat form and squat tips start with a strict set. Save this for leg day.\n\n#squat #squattips #gymtips #halfscoop",
    "keywords": [
@@ -416,13 +416,13 @@
    },
    "voice": {
     "items": [
-     "पहली सीढ़ी, दीवार पर पुश-अप।",
-     "दूसरी, बेंच पर हाथ रखकर।",
-     "तीसरी, घुटनों पर।",
-     "चौथी, पूरा पुश-अप।",
-     "पाँचवीं, धीमा पुश-अप।"
+     "Step one, wall push-up।",
+     "Step two, bench पर hands रखकर।",
+     "Step three, knee push-up।",
+     "Step four, full push-up।",
+     "Step five, slow push-up।"
     ],
-    "outro": "आप किस सीढ़ी पर हैं?"
+    "outro": "आप किस step पर हैं?"
    },
    "caption": "A push-up progression: wall, incline, knee, full and slow push-ups.\n\nFind your step in this push-up progression and climb one rung at a time. Save this.\n\n#pushupprogression #pushups #gymtips #halfscoop",
    "keywords": [
@@ -446,10 +446,10 @@
    },
    "voice": {
     "items": [
-     "पंद्रह किलो हर तरफ़।",
-     "पाँच किलो हर तरफ़।"
+     "Fifteen kilo हर side।",
+     "Five kilo हर side।"
     ],
-    "outro": "कुल साठ किलो। आप कितना लोड करते हैं?"
+    "outro": "Total sixty kilo। आप कितना load करते हैं?"
    },
    "caption": "How to load 60 kg: a 20 kg bar plus 15 kg and 5 kg plates on each side. Bar plus both sides adds up to 60 kg.\n\nSave this for plate math on a busy day.\n\n#plates #barbell #gymtips #halfscoop",
    "keywords": [
@@ -475,13 +475,13 @@
    },
    "voice": {
     "items": [
-     "हल्के वार्म-अप सेट।",
-     "सेफ़्टी पिन सेट।",
-     "पानी पास में।",
-     "लॉग खुला रखिए।",
-     "फ़ोन साइलेंट।"
+     "Light warm-up sets।",
+     "Safety pins set।",
+     "Water पास में।",
+     "Log खुला रखिए।",
+     "Phone silent।"
     ],
-    "outro": "आपकी लिस्ट में और क्या है?"
+    "outro": "आपकी list में और क्या है?"
    },
    "caption": "A pre-lift gym checklist: warm-up sets, safety pins set, water nearby, log open, phone silent.\n\nRun this checklist before your first set. Save this for your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop",
    "keywords": [
@@ -510,14 +510,14 @@
     "timed": [
      [
       0.6,
-      "स्क्वाट या डेडलिफ़्ट?"
+      "Squat या deadlift?"
      ],
      [
       3.2,
-      "पूरे साल सिर्फ़ एक लिफ़्ट। कौन सी चुनेंगे?"
+      "पूरे साल सिर्फ़ एक lift। कौन सा चुनेंगे?"
      ]
     ],
-    "outro": "कमेंट कीजिए।"
+    "outro": "Comment में बताइए।"
    },
    "caption": "Squat or deadlift: you get 1 lift for the next 12 months.\n\nStrength, size, back pain, time in the gym, all of it counts when you pick. Comment SQUAT or DEADLIFT below.\n\n#squat #deadlift #gymtips #halfscoop",
    "keywords": [
@@ -545,15 +545,15 @@
     "timed": [
      [
       0.8,
-      "कौन सी एक्सरसाइज़ एक साथ सबसे ज़्यादा पैर की मसल्स चलाती है? तीन सेकंड।"
+      "कौन सा move एक साथ सबसे ज़्यादा leg muscles चलाता है? Three seconds।"
      ],
      [
       3.4,
-      "लेग एक्सटेंशन, बारबेल स्क्वाट, या काफ़ रेज़?"
+      "Leg extension, barbell squat, या calf raise?"
      ],
      [
       7.2,
-      "जवाब, बारबेल स्क्वाट। स्क्वाट एक साथ कई मसल्स चलाता है।"
+      "Answer, barbell squat। Squat एक साथ कई muscles चलाता है।"
      ]
     ],
     "outro": "आपने क्या चुना?"
@@ -604,30 +604,30 @@
     "timed": [
      [
       0.8,
-      "मेरा जिम वाला दिन, पाँच हिस्सों में।"
+      "मेरा gym day, five blocks में।"
      ],
      [
       3.2,
-      "सुबह छह बजे, पानी।"
+      "सुबह six बजे, water।"
      ],
      [
       4.5,
-      "आठ बजे, नाश्ता।"
+      "Eight बजे, breakfast।"
      ],
      [
       6.0,
-      "एक बजे, लंच।"
+      "One बजे, lunch।"
      ],
      [
       7.9,
-      "शाम छह बजे, ट्रेनिंग।"
+      "शाम six बजे, training।"
      ],
      [
       9.4,
-      "रात दस बजे, नींद।"
+      "रात ten बजे, sleep।"
      ]
     ],
-    "outro": "आपकी ट्रेनिंग किस घंटे होती है?"
+    "outro": "आपकी training किस time होती है?"
    },
    "caption": "An example gym day in 5 blocks: water at 6, breakfast at 8, lunch at 1, training at 6 pm and sleep at 10.\n\nBuild your own daily routine around your schedule. Save this.\n\n#gymroutine #dailyroutine #gymtips #halfscoop",
    "keywords": [
@@ -652,18 +652,18 @@
     "timed": [
      [
       0.8,
-      "तीस दिन, दस सेकंड में।"
+      "Thirty days, ten seconds में।"
      ],
      [
       5.6,
-      "पंद्रहवाँ दिन।"
+      "Day fifteen।"
      ],
      [
       9.8,
-      "तीसवाँ दिन। हो गया।"
+      "Day thirty। Done।"
      ]
     ],
-    "outro": "दिन एक, कब से?"
+    "outro": "Day one, कब से?"
    },
    "caption": "A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop",
    "keywords": [
@@ -692,18 +692,18 @@
     "timed": [
      [
       0.8,
-      "क्या आप जानते हैं, आरपीई का मतलब क्या है? तीन सेकंड।"
+      "RPE का मतलब पता है? Three seconds।"
      ],
      [
       3.4,
-      "रेट ऑफ़ परसीव्ड एक्ज़र्शन, रेप्स पर एक्सरसाइज़, या रेस्ट पीरियड एक्सटेंशन?"
+      "Rate of Perceived Exertion, Reps Per Exercise, या Rest Period Extension?"
      ],
      [
       7.2,
-      "जवाब, रेट ऑफ़ परसीव्ड एक्ज़र्शन। यानी सेट कितना भारी लगा।"
+      "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"
      ]
     ],
-    "outro": "आपका पिछला सेट कितने का था?"
+    "outro": "आपका last set कितने RPE का था?"
    },
    "caption": "Quiz: what does RPE stand for? Rate of Perceived Exertion, Reps Per Exercise or Rest Period Extension.\n\nRPE rates how hard a set felt, so it helps you pick your next weight for strength training. Comment your answer below.\n\n#rpe #gymquiz #strengthtraining #halfscoop",
    "keywords": [
@@ -744,13 +744,13 @@
    },
    "voice": {
     "items": [
-     "पहली सीढ़ी, डेड हैंग।",
-     "दूसरी, कंधे नीचे खींचना।",
-     "तीसरी, बैंड की मदद से।",
-     "चौथी, धीरे उतरना।",
-     "पाँचवीं, पूरा पुल-अप।"
+     "Step one, dead hang।",
+     "Step two, scapular pulls।",
+     "Step three, band की help से।",
+     "Step four, slowly नीचे आना।",
+     "Step five, full pull-up।"
     ],
-    "outro": "आप किस सीढ़ी पर हैं?"
+    "outro": "आप किस step पर हैं?"
    },
    "caption": "A pull-up progression in 5 steps: dead hang, scapular pulls, band-assisted, negatives and a full pull-up.\n\nPull-ups get easier one step at a time, so find your step in this pull-up progression. Save this.\n\n#pullups #pullupprogression #gymtips #halfscoop",
    "keywords": [

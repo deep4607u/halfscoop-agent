@@ -199,5 +199,30 @@ CAP = {
 for i in I:
     if i["id"] in CAP:
         i["caption"], i["keywords"] = CAP[i["id"]]
+# Natural Hinglish narration (owner rule 8): easy spoken Hindi mixed with plain English gym words.
+V = {
+ "myth_sweat": {"pairs": [["पसीना आया मतलब fat जला?", "नहीं, पसीना बस body को cool करता है।"], ["Weights से जल्दी bulky हो जाते हैं?", "Muscle बनने में months लगते हैं।"]], "outro": "आप भी यही मानते थे ना?"},
+ "tips_pushup": {"timed": [[0.9, "Hands कंधों के नीचे रखिए।"], [2.6, "Body एक straight line में।"], [4.3, "नीचे slow जाइए, control में।"]], "outro": "आपका push-up form कैसा है?"},
+ "versus_log": {"timed": [[0.6, "Sets log करते हैं? देखिए।"], [7.0, "जो log करता है, उसे next target पता होता है।"]], "outro": "आप हर set log करते हैं?"},
+ "timer_plank": {"points": ["Glutes tight रखिए।", "Body एक straight line में।", "Breathing मत रोकिए।"], "outro": "आप कितनी देर hold कर पाते हैं?"},
+ "form_squat_heels": {"timed": [[0.6, "Squat form check। Wrong बनाम right।"], [7.0, "Feet flat, chest ऊपर।"]], "outro": "आपकी heels ground पर रहती हैं?"},
+ "tier_habits": {"items": ["Workout log करना। S।", "पूरी नींद। S।", "Warm-up sets। A।", "Cardio finisher। B।", "रोज़ max लगाना। C।"], "outro": "आपकी S tier habit कौन सी है?"},
+ "week_upperlower": {"items": ["Monday, upper body।", "Tuesday, lower body।", "Wednesday, rest।", "Thursday, upper body।", "Friday, lower body।", "Saturday, rest।", "Sunday, rest।"], "outro": "आप हफ़्ते में कितने दिन train करते हैं?"},
+ "growth_pushups": {"items": ["Week one, eight।", "Week two, ten।", "Week three, eleven।", "Week four, thirteen।"], "outro": "ये बस एक example है। आप कितने reps add करेंगे?"},
+ "dodont_squat": {"items": ["Do। पहले core tight कीजिए।", "Don't। Heels उठाना।", "Do। नीचे जाते time control।", "Don't। Bottom पर जल्दी करना।"], "outro": "आपका squat कितना strict है?"},
+ "ladder_pushup": {"items": ["Step one, wall push-up।", "Step two, bench पर hands रखकर।", "Step three, knee push-up।", "Step four, full push-up।", "Step five, slow push-up।"], "outro": "आप किस step पर हैं?"},
+ "barbell_60": {"items": ["Fifteen kilo हर side।", "Five kilo हर side।"], "outro": "Total sixty kilo। आप कितना load करते हैं?"},
+ "checklist_prelift": {"items": ["Light warm-up sets।", "Safety pins set।", "Water पास में।", "Log खुला रखिए।", "Phone silent।"], "outro": "आपकी list में और क्या है?"},
+ "poll_squat_dead": {"timed": [[0.6, "Squat या deadlift?"], [3.2, "पूरे साल सिर्फ़ एक lift। कौन सा चुनेंगे?"]], "outro": "Comment में बताइए।"},
+ "quiz_legs": {"timed": [[0.8, "कौन सा move एक साथ सबसे ज़्यादा leg muscles चलाता है? Three seconds।"], [3.4, "Leg extension, barbell squat, या calf raise?"], [7.2, "Answer, barbell squat। Squat एक साथ कई muscles चलाता है।"]], "outro": "आपने क्या चुना?"},
+ "clock_gymday": {"timed": [[0.8, "मेरा gym day, five blocks में।"], [3.2, "सुबह six बजे, water।"], [4.5, "Eight बजे, breakfast।"], [6.0, "One बजे, lunch।"], [7.9, "शाम six बजे, training।"], [9.4, "रात ten बजे, sleep।"]], "outro": "आपकी training किस time होती है?"},
+ "calendar_30": {"timed": [[0.8, "Thirty days, ten seconds में।"], [5.6, "Day fifteen।"], [9.8, "Day thirty। Done।"]], "outro": "Day one, कब से?"},
+ "quiz_rpe": {"timed": [[0.8, "RPE का मतलब पता है? Three seconds।"], [3.4, "Rate of Perceived Exertion, Reps Per Exercise, या Rest Period Extension?"], [7.2, "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"]], "outro": "आपका last set कितने RPE का था?"},
+ "ladder_pullup": {"items": ["Step one, dead hang।", "Step two, scapular pulls।", "Step three, band की help से।", "Step four, slowly नीचे आना।", "Step five, full pull-up।"], "outro": "आप किस step पर हैं?"},
+}
+for i in I:
+    if i["id"] in V:
+        i["voice"] = V[i["id"]]
+
 json.dump({"ideas": I}, open("ideas.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(I), "ideas written")

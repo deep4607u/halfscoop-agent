@@ -7,8 +7,8 @@
   "name": "CwhRBWXzGAHq8TQ4Fs17",
   "fallback_name": "hi-IN-MadhurNeural",
   "eleven_model": "eleven_multilingual_v2",
-  "rate": "-10%",
-  "pitch": "-3Hz",
+  "rate": "+8%",
+  "pitch": "+0Hz",
   "require": true
  },
  "bpm_range": [
