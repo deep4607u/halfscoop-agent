@@ -162,7 +162,7 @@ add(id="quiz_rpe", template="quiz", spec={
     "question": "What does RPE stand for?",
     "options": ["Rate of Perceived Exertion", "Reps Per Exercise", "Rest Period Extension"], "answer": 0,
     "why": "It rates how hard a set felt.",
-    "end_title": "SAVE THIS.", "end_sub": "QUIZ YOUR GYM FRIEND."},
+    "end_title": "COMMENT + SAVE", "end_sub": "YOUR ANSWER BELOW."},
     voice={"timed": [[0.8, "क्या आप जानते हैं, आरपीई का मतलब क्या है? तीन सेकंड।"],
                      [3.4, "रेट ऑफ़ परसीव्ड एक्ज़र्शन, रेप्स पर एक्सरसाइज़, या रेस्ट पीरियड एक्सटेंशन?"],
                      [7.2, "जवाब, रेट ऑफ़ परसीव्ड एक्ज़र्शन। यानी सेट कितना भारी लगा।"]],
@@ -217,7 +217,7 @@ V = {
  "quiz_legs": {"timed": [[0.8, "कौन सा move एक साथ सबसे ज़्यादा leg muscles चलाता है? Three seconds।"], [3.4, "Leg extension, barbell squat, या calf raise?"], [7.2, "Answer, barbell squat। Squat एक साथ कई muscles चलाता है।"]], "outro": "आपने क्या चुना?"},
  "clock_gymday": {"timed": [[0.8, "मेरा gym day, five blocks में।"], [3.2, "सुबह six बजे, water।"], [4.5, "Eight बजे, breakfast।"], [6.0, "One बजे, lunch।"], [7.9, "शाम six बजे, training।"], [9.4, "रात ten बजे, sleep।"]], "outro": "आपकी training किस time होती है?"},
  "calendar_30": {"timed": [[0.8, "Thirty days, ten seconds में।"], [5.6, "Day fifteen।"], [9.8, "Day thirty। Done।"]], "outro": "Day one, कब से?"},
- "quiz_rpe": {"timed": [[0.8, "RPE का मतलब पता है? Three seconds।"], [3.4, "Rate of Perceived Exertion, Reps Per Exercise, या Rest Period Extension?"], [7.2, "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"]], "outro": "आपका last set कितने RPE का था?"},
+ "quiz_rpe": {"timed": [[0.8, "RPE का मतलब पता है? Three seconds।"], [3.4, "Rate of Perceived Exertion, Reps Per Exercise, या Rest Period Extension?"], [7.2, "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"]], "outro": "आपका last set कितने RPE का था? Comment करो और save कर लो।"},
  "ladder_pullup": {"items": ["Step one, dead hang।", "Step two, scapular pulls।", "Step three, band की help से।", "Step four, slowly नीचे आना।", "Step five, full pull-up।"], "outro": "आप किस step पर हैं?"},
 }
 for i in I:

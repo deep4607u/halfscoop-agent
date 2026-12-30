@@ -685,8 +685,8 @@
     ],
     "answer": 0,
     "why": "It rates how hard a set felt.",
-    "end_title": "SAVE THIS.",
-    "end_sub": "QUIZ YOUR GYM FRIEND."
+    "end_title": "COMMENT + SAVE",
+    "end_sub": "YOUR ANSWER BELOW."
    },
    "voice": {
     "timed": [
@@ -703,7 +703,7 @@
       "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"
      ]
     ],
-    "outro": "आपका last set कितने RPE का था?"
+    "outro": "आपका last set कितने RPE का था? Comment करो और save कर लो।"
    },
    "caption": "Quiz: what does RPE stand for? Rate of Perceived Exertion, Reps Per Exercise or Rest Period Extension.\n\nRPE rates how hard a set felt, so it helps you pick your next weight for strength training. Comment your answer below.\n\n#rpe #gymquiz #strengthtraining #halfscoop",
    "keywords": [
