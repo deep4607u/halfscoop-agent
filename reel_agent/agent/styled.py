@@ -135,9 +135,11 @@ def _smooth_handle(d, spec):
         acc = Image.new("RGB", (rr.W, rr.H), tuple(int(c * 0.35) for c in rr.YEL))
         glow = Image.composite(acc, Image.new("RGB", (rr.W, rr.H), (0, 0, 0)), layer.point(lambda v: int(v * 0.35)))
         im.paste(ImageChops.screen(im, glow))
-        cw, ch = int(rr.W / z), int(rr.H / z)
-        x0, y0 = (rr.W - cw) // 2, (rr.H - ch) // 2
-        im.paste(im.crop((x0, y0, x0 + cw, y0 + ch)).resize((rr.W, rr.H), Image.BILINEAR))
+        # sub-pixel push-in: an affine map with float scale, so the picture moves a little on every frame
+        inv = 1.0 / z
+        c = rr.W / 2.0 * (1 - inv)
+        f = rr.H / 2.0 * (1 - inv)
+        im.paste(im.transform((rr.W, rr.H), Image.AFFINE, (inv, 0, c, 0, inv, f), resample=Image.BILINEAR))
     except Exception:
         pass
 
