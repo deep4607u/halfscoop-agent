@@ -86,3 +86,6 @@ For a new reel each day with a Hindi voice, use `reel_agent/` instead of writing
 - Live post (only after the owner says yes): `python reel_agent/agent/pipeline.py --git`, with `WINDSOR_API_KEY` set in the environment.
 - Needs ffmpeg, numpy, pillow and edge-tts. Setup and limits are in `reel_agent/README.md`.
 - Never edit `reel_agent/agent/render_reel.py`. If a check fails, nothing is posted. Report the failure and do not work around it.
+
+## Owner's standing rules
+Before making any reel, read `reel_agent/RULES.md` and follow every rule in it. When the owner gives a new standing rule (for example "add a question in every reel"), add it to that file with the date, and if it can be checked by code, add the check to `reel_agent/agent/lint.py` and a test.

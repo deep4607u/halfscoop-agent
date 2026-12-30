@@ -1,4 +1,5 @@
 """Safety checks for ideas and captions. Everything here is deterministic: no model decides whether a post may go out."""
+import json
 import re
 
 BANNED = ["guaranteed", "guarantee", "cure", "detox", "miracle", "lose weight fast", "burn fat fast", "steroid",
@@ -68,6 +69,8 @@ def validate_idea(idea):
         if _words(txt) > 8:
             raise ValueError("item is longer than 8 words: %r" % txt)
     v = idea.get("voice") or {}
+    if "?" not in json.dumps(v, ensure_ascii=False):  # owner rule: every reel asks the viewer a spoken question
+        raise ValueError("voice has no question (owner rule: every reel needs a spoken question)")
     if t in ("week", "dodont", "ladder", "checklist", "tier"):
         key = {"week": "days", "tier": "items"}.get(t, "items")
         if len(v.get("items", [])) != len(spec.get(key, [])):

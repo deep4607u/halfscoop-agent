@@ -10,7 +10,7 @@ add(id="myth_sweat", template="myth", spec={
     "end_title": "KNOW THE FACTS.", "end_sub": "LIFT SMART."},
     voice={"pairs": [["पसीना आया मतलब चर्बी जली।", "पसीना सिर्फ़ शरीर को ठंडा करता है।"],
                      ["वज़न उठाने से जल्दी भारी हो जाते हैं।", "मसल बनने में महीनों लगते हैं।"]],
-           "outro": "सच जानिए।"},
+           "outro": "क्या आप भी यही मानते थे?"},
     caption="Two gym myths, sorted. Sweat is how your body cools down, not a fat meter.\n\nBuilding visible muscle takes months of steady training, so these fitness tips come down to patience. Which myth did you believe longest? Comment MYTH.\n\n#gymmyths #fitnesstips #gymtips #halfscoop",
     keywords=["gym myths", "fitness tips"])
 
@@ -19,7 +19,7 @@ add(id="tips_pushup", template="tips", spec={
     "items": ["Hands under your shoulders", "Body in one straight line", "Lower with control"],
     "end_title": "SAVE THIS.", "end_sub": "TRY IT TODAY."},
     voice={"timed": [[0.9, "हाथ कंधों के नीचे रखिए।"], [2.6, "शरीर एक सीधी लाइन में।"], [4.3, "नीचे आते समय कंट्रोल रखिए।"]],
-           "outro": "सेव कर लीजिए।"},
+           "outro": "आपका पुश-अप फ़ॉर्म कैसा है?"},
     caption="3 push-up tips: hands under your shoulders, body in one straight line, and lower with control.\n\nFilm a set from the side and check your line. Save this for your next push-up day.\n\n#pushups #pushuptips #gymtips #halfscoop",
     keywords=["push-up tips", "push-up form"])
 
@@ -37,7 +37,7 @@ add(id="timer_plank", template="timer", spec={
     "title": "PLANK HOLD TIMER", "subtitle": "COUNT IT DOWN.", "label": "PLANK HOLD", "from": 30, "unit": "HOLD",
     "points": ["Squeeze your glutes", "Body in one line", "Keep breathing"],
     "end_title": "HOLD IT STRONG.", "end_sub": "TIME YOUR SET."},
-    voice={"points": ["ग्लूट्स टाइट रखिए।", "शरीर एक सीधी लाइन में।", "साँस लेते रहिए।"], "outro": "टाइमर लगाइए।"},
+    voice={"points": ["ग्लूट्स टाइट रखिए।", "शरीर एक सीधी लाइन में।", "साँस लेते रहिए।"], "outro": "आप कितनी देर टिक पाते हैं?"},
     caption="A plank hold countdown. Squeeze your glutes, keep your body in one line and keep breathing.\n\nTime your next plank and save this.\n\n#plank #corestrength #gymtips #halfscoop",
     keywords=["plank hold", "core workout"])
 
@@ -46,7 +46,7 @@ add(id="form_squat_heels", template="form", spec={
     "wrong": ["Heels lift off", "Chest folds forward"], "right": ["Feet stay flat", "Chest stays tall"], "reps": 3,
     "end_title": "FILM YOUR SETS.", "end_sub": "CHECK YOUR FEET."},
     voice={"timed": [[0.6, "स्क्वाट फ़ॉर्म चेक। गलत बनाम सही।"], [7.0, "पैर ज़मीन पर, सीना ऊपर।"]],
-           "outro": "अपना सेट रिकॉर्ड कीजिए।"},
+           "outro": "आपकी एड़ियाँ ज़मीन पर रहती हैं?"},
     caption="Squat form check: heels lifting and chest folding forward, versus feet flat and chest tall.\n\nFilm your next squat set from the side. Comment SQUAT if you want a bracing breakdown.\n\n#squat #squatform #gymtips #halfscoop",
     keywords=["squat form", "squat tips"])
 
@@ -69,7 +69,7 @@ add(id="week_upperlower", template="week", spec={
     "end_title": "SAVE THIS WEEK.", "end_sub": "RUN IT FOR A MONTH."},
     voice={"items": ["सोमवार, ऊपरी शरीर।", "मंगलवार, निचला शरीर।", "बुधवार, आराम।", "गुरुवार, ऊपरी शरीर।",
                      "शुक्रवार, निचला शरीर।", "शनिवार, आराम।", "रविवार, आराम।"],
-           "outro": "चार दिन ट्रेनिंग।"},
+           "outro": "आप हफ़्ते में कितने दिन ट्रेन करते हैं?"},
     caption="An upper lower split is a simple 7 day week: upper Monday, lower Tuesday, rest Wednesday, then upper Thursday and lower Friday, with rest on the weekend.\n\nSave this week for your next program.\n\n#upperlower #workoutsplit #gymtips #halfscoop",
     keywords=["upper lower split", "workout split"])
 
@@ -79,7 +79,7 @@ add(id="growth_pushups", template="growth", spec={
              {"label": "WK 4", "value": 13}],
     "end_title": "LOG EVERY SET.", "end_sub": "BEAT LAST WEEK."},
     voice={"items": ["पहला हफ़्ता। आठ।", "दूसरा हफ़्ता। दस।", "तीसरा हफ़्ता। ग्यारह।", "चौथा हफ़्ता। तेरह।"],
-           "outro": "यह उदाहरण है।"},
+           "outro": "यह सिर्फ़ उदाहरण है। आप कितने रेप्स जोड़ेंगे?"},
     caption="An example of how small weekly wins add up: 8 push-ups in week 1 and 13 by week 4. These numbers are an example, not a promise.\n\nLog your own reps and try to beat last week. Save this.\n\n#pushups #progressiveoverload #gymtips #halfscoop",
     keywords=["push-ups", "progressive overload"])
 
@@ -89,7 +89,7 @@ add(id="dodont_squat", template="dodont", spec={
               {"text": "Control the way down", "ok": True}, {"text": "Rush out of the bottom", "ok": False}],
     "end_title": "BE STRICT.", "end_sub": "SQUAT SAFER."},
     voice={"items": ["करें। पहले कोर टाइट कीजिए।", "न करें। एड़ियाँ उठाना।", "करें। नीचे आते समय कंट्रोल।", "न करें। नीचे से जल्दबाज़ी।"],
-           "outro": "सख़्त फ़ॉर्म।"},
+           "outro": "आपका स्क्वाट कितना सख़्त है?"},
     caption="Squat dos and don'ts: brace your core, control the way down, keep your heels planted and do not rush out of the bottom.\n\nSave this for your next leg day.\n\n#squat #squattips #gymtips #halfscoop",
     keywords=["squat tips", "squat form"])
 
@@ -100,14 +100,14 @@ add(id="ladder_pushup", template="ladder", spec={
               {"name": "Slow push-up", "text": "Control every rep"}],
     "end_title": "SAVE THIS.", "end_sub": "FIND YOUR STEP."},
     voice={"items": ["पहली सीढ़ी, दीवार पर पुश-अप।", "दूसरी, बेंच पर हाथ रखकर।", "तीसरी, घुटनों पर।", "चौथी, पूरा पुश-अप।", "पाँचवीं, धीमा पुश-अप।"],
-           "outro": "अपनी सीढ़ी चुनिए।"},
+           "outro": "आप किस सीढ़ी पर हैं?"},
     caption="A push-up ladder: wall, incline, knee, full and slow push-ups. Find your step and climb one rung at a time.\n\nSave this and tell me which step you are on.\n\n#pushupprogression #pushups #gymtips #halfscoop",
     keywords=["push-up progression", "push-ups"])
 
 add(id="barbell_60", template="barbell", spec={
     "title": "LOAD 60 KG", "subtitle": "BAR PLUS PLATES.", "bar": 20, "plates": [15, 5],
     "end_title": "DO THE MATH.", "end_sub": "BAR PLUS TWO SIDES."},
-    voice={"items": ["पंद्रह किलो हर तरफ़।", "पाँच किलो हर तरफ़।"], "outro": "कुल साठ किलो।"},
+    voice={"items": ["पंद्रह किलो हर तरफ़।", "पाँच किलो हर तरफ़।"], "outro": "कुल साठ किलो। आप कितना लोड करते हैं?"},
     caption="How to load 60 kg: a 20 kg bar plus 15 kg and 5 kg plates on each side. Bar plus both sides adds up to 60 kg.\n\nSave this for plate math on a busy day.\n\n#plates #barbell #gymtips #halfscoop",
     keywords=["plate math", "barbell"])
 
@@ -116,7 +116,7 @@ add(id="checklist_prelift", template="checklist", spec={
     "items": ["Light warm-up sets", "Safety pins set", "Water nearby", "Training log open", "Phone on silent"],
     "end_title": "READY TO LIFT.", "end_sub": "GO TRAIN."},
     voice={"items": ["हल्के वार्म-अप सेट।", "सेफ़्टी पिन सेट।", "पानी पास में।", "लॉग खुला रखिए।", "फ़ोन साइलेंट।"],
-           "outro": "अब शुरू कीजिए।"},
+           "outro": "आपकी लिस्ट में और क्या है?"},
     caption="A pre-lift checklist: light warm-up sets, safety pins set, water nearby, your training log open and your phone on silent.\n\nSave this before your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop",
     keywords=["gym checklist", "warm-up sets"])
 
@@ -147,15 +147,37 @@ add(id="clock_gymday", template="clock", spec={
     "end_title": "BUILD YOUR DAY.", "end_sub": "SAVE THIS."},
     voice={"timed": [[0.8, "मेरा जिम वाला दिन, पाँच हिस्सों में।"], [3.2, "सुबह छह बजे, पानी।"], [4.5, "आठ बजे, नाश्ता।"],
                      [6.0, "एक बजे, लंच।"], [7.9, "शाम छह बजे, ट्रेनिंग।"], [9.4, "रात दस बजे, नींद।"]],
-           "outro": "अपना दिन बनाइए।"},
+           "outro": "आपकी ट्रेनिंग किस घंटे होती है?"},
     caption="x", keywords=["gym day"])
 
 add(id="calendar_30", template="calendar", spec={
     "title": "30 DAYS", "subtitle": "SHOW UP EVERY DAY.", "days": 30, "cols": 6, "unit": "DAY",
     "goal": "ONE WORKOUT A DAY", "end_title": "START DAY 1.", "end_sub": "TODAY."},
     voice={"timed": [[0.8, "तीस दिन, दस सेकंड में।"], [5.6, "पंद्रहवाँ दिन।"], [9.8, "तीसवाँ दिन। हो गया।"]],
-           "outro": "आज से दिन एक।"},
+           "outro": "दिन एक, कब से?"},
     caption="x", keywords=["30 day challenge"])
+
+add(id="quiz_rpe", template="quiz", spec={
+    "title": "GYM QUIZ", "subtitle": "3 SECONDS TO ANSWER.",
+    "question": "What does RPE stand for?",
+    "options": ["Rate of Perceived Exertion", "Reps Per Exercise", "Rest Period Extension"], "answer": 0,
+    "why": "It rates how hard a set felt.",
+    "end_title": "SAVE THIS.", "end_sub": "QUIZ YOUR GYM FRIEND."},
+    voice={"timed": [[0.8, "क्या आप जानते हैं, आरपीई का मतलब क्या है? तीन सेकंड।"],
+                     [3.4, "रेट ऑफ़ परसीव्ड एक्ज़र्शन, रेप्स पर एक्सरसाइज़, या रेस्ट पीरियड एक्सटेंशन?"],
+                     [7.2, "जवाब, रेट ऑफ़ परसीव्ड एक्ज़र्शन। यानी सेट कितना भारी लगा।"]],
+           "outro": "आपका पिछला सेट कितने का था?"},
+    caption="x", keywords=["rpe"])
+
+add(id="ladder_pullup", template="ladder", spec={
+    "title": "PULL-UP LADDER", "subtitle": "5 STEPS TO ONE.",
+    "items": [{"name": "Dead hang", "text": "Grip and shoulders"}, {"name": "Scapular pulls", "text": "Shoulders down"},
+              {"name": "Band-assisted", "text": "Light band"}, {"name": "Negative pull-up", "text": "Lower slowly"},
+              {"name": "Full pull-up", "text": "Chin over bar"}],
+    "end_title": "SAVE THIS.", "end_sub": "FIND YOUR STEP."},
+    voice={"items": ["पहली सीढ़ी, डेड हैंग।", "दूसरी, कंधे नीचे खींचना।", "तीसरी, बैंड की मदद से।", "चौथी, धीरे उतरना।", "पाँचवीं, पूरा पुल-अप।"],
+           "outro": "आप किस सीढ़ी पर हैं?"},
+    caption="x", keywords=["pull-up progression"])
 
 CAP = {
  "tips_pushup": ("3 push-up tips: hands under your shoulders, a straight body line, and a slow lower.\n\nFilm a set from the side to check your push-up form. Save this for your next push-up day.\n\n#pushups #pushuptips #gymtips #halfscoop", ["push-up tips", "push-up form"]),
@@ -168,6 +190,8 @@ CAP = {
  "dodont_squat": ("Squat dos and don'ts: brace, control the way down, keep your heels planted, do not rush the bottom.\n\nGood squat form and squat tips start with a strict set. Save this for leg day.\n\n#squat #squattips #gymtips #halfscoop", ["squat tips", "squat form"]),
  "ladder_pushup": ("A push-up progression: wall, incline, knee, full and slow push-ups.\n\nFind your step in this push-up progression and climb one rung at a time. Save this.\n\n#pushupprogression #pushups #gymtips #halfscoop", ["push-up progression", "push-ups"]),
  "quiz_legs": ("Quiz: which move trains the most leg muscles at once? Leg extension, barbell squat or calf raise.\n\nSettle it before your next leg day. Comment your answer below.\n\n#legday #squat #gymquiz #halfscoop", ["leg day", "barbell squat"]),
+ "quiz_rpe": ("Quiz: what does RPE stand for? Rate of Perceived Exertion, Reps Per Exercise or Rest Period Extension.\n\nRPE rates how hard a set felt, so it helps you pick your next weight for strength training. Comment your answer below.\n\n#rpe #gymquiz #strengthtraining #halfscoop", ["rpe", "strength training"]),
+ "ladder_pullup": ("A pull-up progression in 5 steps: dead hang, scapular pulls, band-assisted, negatives and a full pull-up.\n\nPull-ups get easier one step at a time, so find your step in this pull-up progression. Save this.\n\n#pullups #pullupprogression #gymtips #halfscoop", ["pull-up progression", "pull-ups"]),
  "clock_gymday": ("An example gym day in 5 blocks: water at 6, breakfast at 8, lunch at 1, training at 6 pm and sleep at 10.\n\nBuild your own daily routine around your schedule. Save this.\n\n#gymroutine #dailyroutine #gymtips #halfscoop", ["gym day", "daily routine"]),
  "calendar_30": ("A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop", ["30 day challenge", "workout challenge"]),
  "checklist_prelift": ("A pre-lift gym checklist: warm-up sets, safety pins set, water nearby, log open, phone silent.\n\nRun this checklist before your first set. Save this for your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop", ["gym checklist", "warm-up sets"]),
