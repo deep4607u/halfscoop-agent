@@ -109,6 +109,53 @@ def make_trap(D, bpm, seed):
     return np.tanh(out * 1.4)
 
 
+# ---- smooth motion layer: a slow camera push-in and a drifting soft light, so no frame ever sits perfectly still
+_orig_handle = rr.draw_handle
+_glow = {}
+
+
+def _smooth_handle(d, spec):
+    _orig_handle(d, spec)
+    try:
+        from PIL import Image, ImageChops, ImageFilter
+        im = d._image
+        t = _smooth_handle.t
+        D = float(spec.get("duration", 14))
+        z = 1.0 + 0.035 * min(1.0, t / max(D, 1.0))
+        if "g" not in _glow:
+            g = Image.new("L", (rr.W, rr.H), 0)
+            from PIL import ImageDraw
+            ImageDraw.Draw(g).ellipse((rr.W * 0.1, rr.H * 0.05, rr.W * 0.9, rr.H * 0.45), fill=70)
+            _glow["g"] = g.filter(ImageFilter.GaussianBlur(160)).resize((rr.W // 2, rr.H // 2))
+        import math as _m
+        gx = int(60 * _m.sin(t * 0.55))
+        gy = int(260 + 700 * (0.5 + 0.5 * _m.sin(t * 0.33)))
+        layer = Image.new("L", (rr.W, rr.H), 0)
+        layer.paste(_glow["g"].resize((rr.W, rr.H)), (gx, gy - rr.H // 4))
+        acc = Image.new("RGB", (rr.W, rr.H), tuple(int(c * 0.35) for c in rr.YEL))
+        glow = Image.composite(acc, Image.new("RGB", (rr.W, rr.H), (0, 0, 0)), layer.point(lambda v: int(v * 0.35)))
+        im.paste(ImageChops.screen(im, glow))
+        cw, ch = int(rr.W / z), int(rr.H / z)
+        x0, y0 = (rr.W - cw) // 2, (rr.H - ch) // 2
+        im.paste(im.crop((x0, y0, x0 + cw, y0 + ch)).resize((rr.W, rr.H), Image.BILINEAR))
+    except Exception:
+        pass
+
+
+_smooth_handle.t = 0.0
+_orig_header = rr.draw_header
+
+
+def _timed_header(d, t, spec, end_start):
+    _smooth_handle.t = t
+    return _orig_header(d, t, spec, end_start)
+
+
+def install_smooth():
+    rr.draw_header = _timed_header
+    rr.draw_handle = _smooth_handle
+
+
 _orig_sfx = rr.sfx
 
 
@@ -135,6 +182,7 @@ def main():
     rest = sys.argv[4:]
     import json
     spec = json.load(open(spec_path))
+    install_smooth()
     if style == "classic":
         sys.argv = ["render", spec_path, out_path] + rest
         render_reel3.rr.main()

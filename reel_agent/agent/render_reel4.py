@@ -19,10 +19,28 @@ RED = (240, 80, 80)
 PAL = [rr.YEL, (60, 200, 255), (255, 120, 60), (170, 230, 60), (255, 90, 160)]
 
 
+
+
+def _pw(points, x):
+    """piecewise-linear lookup: points is a sorted list of [x, y]."""
+    if x <= points[0][0]:
+        return points[0][1]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / max(x1 - x0, 1e-9)
+    return points[-1][1]
+
+
+def _pw_inv(points, y):
+    return _pw([[b, a] for a, b in points], y)
+
 # ------------------------------------------------------------------ quiz
 def _qz(spec, es):
     opts = spec["options"][:3]
     ans = int(spec.get("answer", 0))
+    if "t_opt0" in spec:  # voice-driven: options appear as they are read, answer lands on its line
+        t_opt = [spec["t_opt0"] + 0.4 * i for i in range(len(opts))]
+        return opts, ans, t_opt, spec["t_cd0"], spec["t_rev"]
     t_opt = [1.9 + 0.35 * i for i in range(len(opts))]
     t_cd0 = t_opt[-1] + 0.6
     t_rev = min(es - 3.0, t_cd0 + 3.6)
@@ -89,6 +107,11 @@ def _ck4(spec, es):
     return t0, t1
 
 
+def _clock_pts(spec, es):
+    t0, t1 = _ck4(spec, es)
+    return spec.get("anchors") or [[0, t0], [24, t1]]
+
+
 def _ang(h):
     return math.radians(h / 24.0 * 360 - 90)
 
@@ -104,8 +127,7 @@ def clock_draw(img, d, t, spec, D, es, st):
         return
     r = R * min(1.0, k)
     d.ellipse((cx - r - 36, cy - r - 36, cx + r + 36, cy + r + 36), fill=mix(BG, PANEL, a), outline=mix(BG, EDGE, a), width=4)
-    prog = max(0.0, min(1.0, (t - t0) / (t1 - t0)))
-    hour = 24 * prog
+    hour = max(0.0, min(24.0, _pw_inv(_clock_pts(spec, es), t)))
     for hh in range(24):
         ang = _ang(hh)
         big = hh % 6 == 0
@@ -139,9 +161,10 @@ def clock_draw(img, d, t, spec, D, es, st):
 def clock_events(spec, D, es, st):
     t0, t1 = _ck4(spec, es)
     ev = [("whoosh", 0.05), ("pop", 0.9), ("swap", es), ("done", t1)]
+    pts = _clock_pts(spec, es)
     for b in spec["blocks"][:5]:
-        ev.append(("pop", t0 + (t1 - t0) * float(b["from"]) / 24.0 + 0.05))
-    ev += [("tick", t0 + (t1 - t0) * h / 24.0) for h in range(0, 24, 2)]
+        ev.append(("pop", _pw(pts, float(b["from"])) + 0.05))
+    ev += [("tick", _pw(pts, h)) for h in range(0, 24, 2)]
     return ev
 
 
@@ -150,6 +173,9 @@ def _cal(spec, es):
     n = int(spec.get("days", 30))
     t0, t1 = 0.9, es - 1.0
     # fills slowly at first, then faster
+    if spec.get("cal_anchors"):
+        pts = spec["cal_anchors"]
+        return n, [_pw(pts, i) for i in range(n)]
     times = [t0 + (t1 - t0) * (i / max(n - 1, 1)) ** 0.8 for i in range(n)]
     return n, times
 

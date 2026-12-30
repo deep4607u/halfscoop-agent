@@ -147,6 +147,38 @@ def plan_voice(idea, spec, synth):
             lines.append((1.6 + i * slot, text, dur))
         D = es + 2.6 + max(0.0, od - 2.1)
         es = D - 2.6
+    elif t in ("quiz", "clock", "calendar"):  # the voice is the clock: visuals are timed to when each line is spoken
+        texts = [x[1] for x in v["timed"]]
+        d = [synth(x) for x in texts]
+        s0 = 0.8
+        if t == "quiz":
+            s2 = s0 + d[0] + 0.3
+            cd0 = s2 + d[1] + 0.2
+            t_rev = cd0 + 3.0
+            s3 = t_rev + 0.15
+            spec.update(t_opt0=round(s2, 2), t_cd0=round(cd0, 2), t_rev=round(t_rev, 2))
+            lines = [(s0, texts[0], d[0]), (s2, texts[1], d[1]), (s3, texts[2], d[2])]
+            es = s3 + d[2] + 0.5
+        elif t == "clock":
+            blocks = spec["blocks"][:len(texts) - 1]
+            a = s0 + d[0] + 0.4
+            anchors, lines = [[0, 1.0]], [(s0, texts[0], d[0])]
+            for k, b in enumerate(blocks):
+                anchors.append([float(b["from"]), round(a, 2)])
+                lines.append((a, texts[k + 1], d[k + 1]))
+                a += d[k + 1] + 0.3
+            anchors.append([24, round(a + 0.6, 2)])
+            spec["anchors"] = anchors
+            es = a + 0.6 + 1.2
+        else:
+            first = s0 + d[0] + 0.3
+            s15 = first + 4.0
+            s30 = s15 + d[1] + 3.5
+            spec["cal_anchors"] = [[0, round(first, 2)], [14, round(s15, 2)], [spec.get("days", 30) - 1, round(s30, 2)]]
+            lines = [(s0, texts[0], d[0]), (s15, texts[1], d[1]), (s30, texts[2], d[2])]
+            es = s30 + d[2] + 0.8
+        D = es + 2.6 + max(0.0, od - 2.1)
+        es = D - 2.6
     else:  # tips, versus, form, poll: authored time hints, lines pushed later if they would overlap
         cursor, es = 0.0, 11.4
         for hint, text in v["timed"]:
