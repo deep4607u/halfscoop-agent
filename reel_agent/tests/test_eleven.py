@@ -51,3 +51,33 @@ def test_no_key_means_no_call(tmp_path, monkeypatch):
     monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
     monkeypatch.setattr(r2, "_eleven_post", lambda *a, **k: (_ for _ in ()).throw(AssertionError("called")))
     assert r2._eleven("x", str(tmp_path / "o.wav"), str(tmp_path), "V") is None
+
+
+def test_edge_retries_then_succeeds_and_caches(tmp_path, monkeypatch):
+    import subprocess
+    monkeypatch.setenv("REEL_TTS_CACHE", str(tmp_path / "c"))
+    monkeypatch.setenv("REEL_SPEC_OPTS", json.dumps({"voice_rate": "+8%", "voice_pitch": "+0Hz"}))
+    monkeypatch.setattr(r2.shutil, "which", lambda n: "/bin/edge-tts")
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    calls = {"n": 0}
+
+    class R:
+        def __init__(self, code): self.returncode, self.stderr, self.stdout = code, b"1006", b""
+
+    real_run = subprocess.run
+
+    def fake_run(cmd, **k):
+        if cmd[0] != "edge-tts":
+            return real_run(cmd, **k)
+        calls["n"] += 1
+        if calls["n"] < 3:
+            return R(1)
+        part = cmd[cmd.index("--write-media") + 1]
+        _fake_mp3_via_wav(part)
+        return R(0)
+    monkeypatch.setattr(r2.subprocess, "run", fake_run)
+    out = str(tmp_path / "o.wav")
+    assert r2._edge("namaste", out, str(tmp_path), "hi-IN-MadhurNeural").startswith("edge-tts")
+    assert calls["n"] == 3
+    r2._edge("namaste", out, str(tmp_path), "hi-IN-MadhurNeural")
+    assert calls["n"] == 3  # cached

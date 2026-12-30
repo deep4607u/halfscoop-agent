@@ -264,21 +264,37 @@ def _spec_opts():
 
 
 def _edge(text, out_wav, tmp, voice):
-    """edge-tts with calm settings. spec keys: voice_name (e.g. hi-IN-MadhurNeural), voice_rate ("-10%"),
-    voice_pitch ("-3Hz")."""
+    """edge-tts with natural settings. spec keys: voice_name (e.g. hi-IN-MadhurNeural), voice_rate ("+8%"),
+    voice_pitch ("+0Hz"). Retries a few times (the free service sometimes drops a connection) and
+    caches every line on disk so measuring a line and then rendering it asks the service once."""
+    import hashlib, time
     if not shutil.which("edge-tts"):
         return None
     o = _spec_opts()
-    mp3 = os.path.join(tmp, "edge.mp3")
-    cmd = ["edge-tts", "--voice", voice or "en-US-GuyNeural", "--rate=" + str(o.get("voice_rate", "+0%")),
-           "--pitch=" + str(o.get("voice_pitch", "+0Hz")), "--text", text, "--write-media", mp3]
-    try:
-        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
-    except (subprocess.TimeoutExpired, OSError):
-        return None
-    if r.returncode == 0 and os.path.exists(mp3) and rr.to_wav(mp3, out_wav):
+    rate, pitch = str(o.get("voice_rate", "+0%")), str(o.get("voice_pitch", "+0Hz"))
+    cache = os.environ.get("REEL_TTS_CACHE") or os.path.join(tempfile.gettempdir(), "reel_tts_cache")
+    os.makedirs(cache, exist_ok=True)
+    h = hashlib.sha256("|".join([voice or "", rate, pitch, text]).encode("utf-8")).hexdigest()[:24]
+    mp3 = os.path.join(cache, "edge_" + h + ".mp3")
+    if os.path.exists(mp3) and rr.to_wav(mp3, out_wav):
         return "edge-tts (%s)" % (voice or "default")
-    sys.stderr.write("edge-tts failed: %s\n" % r.stderr.decode(errors="replace")[-300:])
+    cmd = ["edge-tts", "--voice", voice or "en-US-GuyNeural", "--rate=" + rate, "--pitch=" + pitch,
+           "--text", text, "--write-media", mp3 + ".part"]
+    err = ""
+    for attempt in range(4):
+        try:
+            r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+            err = r.stderr.decode(errors="replace")[-300:]
+            ok = r.returncode == 0 and os.path.exists(mp3 + ".part") and os.path.getsize(mp3 + ".part") > 200
+        except (subprocess.TimeoutExpired, OSError) as e:
+            ok, err = False, type(e).__name__
+        if ok:
+            os.replace(mp3 + ".part", mp3)
+            if rr.to_wav(mp3, out_wav):
+                return "edge-tts (%s)" % (voice or "default")
+            return None
+        time.sleep(2 + 3 * attempt)
+    sys.stderr.write("edge-tts failed after retries: %s\n" % err)
     return None
 
 
