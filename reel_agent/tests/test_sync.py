@@ -33,4 +33,4 @@ def test_clock_hand_reaches_each_block_when_its_line_starts():
 def test_calendar_squares_match_the_spoken_days():
     s = _plan("calendar_30")
     a = dict(s["cal_anchors"])
-    assert abs(a[14] - s["voiceover"][1]["at"]) < 0.2 and abs(a[29] - s["voiceover"][2]["at"]) < 0.2
+    assert abs(a[14] - s["voiceover"][-3]["at"]) < 0.2 and abs(a[29] - s["voiceover"][-2]["at"]) < 0.2

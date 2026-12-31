@@ -645,27 +645,31 @@
     "cols": 6,
     "unit": "DAY",
     "goal": "ONE WORKOUT A DAY",
-    "end_title": "START DAY 1.",
-    "end_sub": "TODAY."
+    "end_title": "SAVE. SHARE.",
+    "end_sub": "COMMENT DAY 1."
    },
    "voice": {
     "timed": [
      [
       0.8,
-      "Thirty days, ten seconds में।"
+      "तुम्हारे पास thirty दिन हैं। क्या करोगे?"
+     ],
+     [
+      3.0,
+      "Day one से start। रोज़ एक workout, बस इतना।"
      ],
      [
       5.6,
-      "Day fifteen।"
+      "Day fifteen। आधा रास्ता पूरा।"
      ],
      [
       9.8,
-      "Day thirty। Done।"
+      "Day thirty। Done! एक महीने की consistency।"
      ]
     ],
-    "outro": "Day one, कब से?"
+    "outro": "तुम्हारे thirty दिन कब start? Comment में day one लिखो, save करो, share करो।"
    },
-   "caption": "A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop",
+   "caption": "A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day. Comment DAY1 below if you start today.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop",
    "keywords": [
     "30 day challenge",
     "workout challenge"
@@ -756,6 +760,46 @@
    "keywords": [
     "pull-up progression",
     "pull-ups"
+   ]
+  },
+  {
+   "id": "quiz_muscle",
+   "template": "quiz",
+   "spec": {
+    "title": "GYM QUIZ",
+    "subtitle": "3 SECONDS TO ANSWER.",
+    "question": "Which is the biggest muscle in the body?",
+    "options": [
+     "Biceps",
+     "Gluteus maximus",
+     "Pecs"
+    ],
+    "answer": 1,
+    "why": "The gluteus maximus is the biggest.",
+    "end_title": "SAVE. SHARE.",
+    "end_sub": "COMMENT YOUR GUESS."
+   },
+   "voice": {
+    "timed": [
+     [
+      0.8,
+      "Body का sabse bada muscle कौन सा? Three seconds।"
+     ],
+     [
+      3.0,
+      "Biceps, gluteus maximus, या pecs?"
+     ],
+     [
+      7.0,
+      "Answer, glutes। Gluteus maximus सबसे बड़ा muscle है।"
+     ]
+    ],
+    "outro": "तुम्हारा muscle guess क्या था? Comment करो, save करो, share करो।"
+   },
+   "caption": "Quiz: which is the biggest muscle in the body? Biceps, gluteus maximus or pecs.\n\nThe answer is in the reel. Comment your guess for the biggest muscle.\n\n#gymquiz #glutes #musclefacts #halfscoop",
+   "keywords": [
+    "biggest muscle",
+    "gluteus maximus"
    ]
   }
  ]

@@ -152,7 +152,7 @@ add(id="clock_gymday", template="clock", spec={
 
 add(id="calendar_30", template="calendar", spec={
     "title": "30 DAYS", "subtitle": "SHOW UP EVERY DAY.", "days": 30, "cols": 6, "unit": "DAY",
-    "goal": "ONE WORKOUT A DAY", "end_title": "START DAY 1.", "end_sub": "TODAY."},
+    "goal": "ONE WORKOUT A DAY", "end_title": "SAVE. SHARE.", "end_sub": "COMMENT DAY 1."},
     voice={"timed": [[0.8, "तीस दिन, दस सेकंड में।"], [5.6, "पंद्रहवाँ दिन।"], [9.8, "तीसवाँ दिन। हो गया।"]],
            "outro": "दिन एक, कब से?"},
     caption="x", keywords=["30 day challenge"])
@@ -179,6 +179,18 @@ add(id="ladder_pullup", template="ladder", spec={
            "outro": "आप किस सीढ़ी पर हैं?"},
     caption="x", keywords=["pull-up progression"])
 
+add(id="quiz_muscle", template="quiz", spec={
+    "title": "GYM QUIZ", "subtitle": "3 SECONDS TO ANSWER.",
+    "question": "Which is the biggest muscle in the body?",
+    "options": ["Biceps", "Gluteus maximus", "Pecs"], "answer": 1,
+    "why": "The gluteus maximus is the biggest.",
+    "end_title": "SAVE. SHARE.", "end_sub": "COMMENT YOUR GUESS."},
+    voice={"timed": [[0.8, "Body का sabse bada muscle कौन सा? Three seconds।"],
+                     [3.0, "Biceps, gluteus maximus, या pecs?"],
+                     [7.0, "Answer, glutes। Gluteus maximus सबसे बड़ा muscle है।"]],
+           "outro": "तुम्हारा muscle guess क्या था? Comment करो, save करो, share करो।"},
+    caption="x", keywords=["biggest muscle"])
+
 CAP = {
  "tips_pushup": ("3 push-up tips: hands under your shoulders, a straight body line, and a slow lower.\n\nFilm a set from the side to check your push-up form. Save this for your next push-up day.\n\n#pushups #pushuptips #gymtips #halfscoop", ["push-up tips", "push-up form"]),
  "versus_log": ("Do you log your sets? Writing down last week's reps shows you what to beat today.\n\nA simple workout log keeps progressive overload honest. Save this and log your next set.\n\n#workoutlog #progressiveoverload #gymtips #halfscoop", ["workout log", "progressive overload"]),
@@ -190,10 +202,11 @@ CAP = {
  "dodont_squat": ("Squat dos and don'ts: brace, control the way down, keep your heels planted, do not rush the bottom.\n\nGood squat form and squat tips start with a strict set. Save this for leg day.\n\n#squat #squattips #gymtips #halfscoop", ["squat tips", "squat form"]),
  "ladder_pushup": ("A push-up progression: wall, incline, knee, full and slow push-ups.\n\nFind your step in this push-up progression and climb one rung at a time. Save this.\n\n#pushupprogression #pushups #gymtips #halfscoop", ["push-up progression", "push-ups"]),
  "quiz_legs": ("Quiz: which move trains the most leg muscles at once? Leg extension, barbell squat or calf raise.\n\nSettle it before your next leg day. Comment your answer below.\n\n#legday #squat #gymquiz #halfscoop", ["leg day", "barbell squat"]),
+ "quiz_muscle": ("Quiz: which is the biggest muscle in the body? Biceps, gluteus maximus or pecs.\n\nThe answer is in the reel. Comment your guess for the biggest muscle.\n\n#gymquiz #glutes #musclefacts #halfscoop", ["biggest muscle", "gluteus maximus"]),
  "quiz_rpe": ("Quiz: what does RPE stand for? Rate of Perceived Exertion, Reps Per Exercise or Rest Period Extension.\n\nRPE rates how hard a set felt, so it helps you pick your next weight for strength training. Comment your answer below.\n\n#rpe #gymquiz #strengthtraining #halfscoop", ["rpe", "strength training"]),
  "ladder_pullup": ("A pull-up progression in 5 steps: dead hang, scapular pulls, band-assisted, negatives and a full pull-up.\n\nPull-ups get easier one step at a time, so find your step in this pull-up progression. Save this.\n\n#pullups #pullupprogression #gymtips #halfscoop", ["pull-up progression", "pull-ups"]),
  "clock_gymday": ("An example gym day in 5 blocks: water at 6, breakfast at 8, lunch at 1, training at 6 pm and sleep at 10.\n\nBuild your own daily routine around your schedule. Save this.\n\n#gymroutine #dailyroutine #gymtips #halfscoop", ["gym day", "daily routine"]),
- "calendar_30": ("A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day, so start day 1 today. Save this.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop", ["30 day challenge", "workout challenge"]),
+ "calendar_30": ("A 30 day challenge in one reel: 30 workouts, one square at a time, until the grid is full.\n\nThis workout challenge needs one workout a day. Comment DAY1 below if you start today.\n\n#30daychallenge #workoutchallenge #gymtips #halfscoop", ["30 day challenge", "workout challenge"]),
  "checklist_prelift": ("A pre-lift gym checklist: warm-up sets, safety pins set, water nearby, log open, phone silent.\n\nRun this checklist before your first set. Save this for your next session.\n\n#gymchecklist #gymroutine #gymtips #halfscoop", ["gym checklist", "warm-up sets"]),
 }
 for i in I:
@@ -216,7 +229,7 @@ V = {
  "poll_squat_dead": {"timed": [[0.6, "Squat या deadlift?"], [3.2, "पूरे साल सिर्फ़ एक lift। कौन सा चुनेंगे?"]], "outro": "Comment में बताइए।"},
  "quiz_legs": {"timed": [[0.8, "कौन सा move एक साथ सबसे ज़्यादा leg muscles चलाता है? Three seconds।"], [3.4, "Leg extension, barbell squat, या calf raise?"], [7.2, "Answer, barbell squat। Squat एक साथ कई muscles चलाता है।"]], "outro": "आपने क्या चुना?"},
  "clock_gymday": {"timed": [[0.8, "मेरा gym day, five blocks में।"], [3.2, "सुबह six बजे, water।"], [4.5, "Eight बजे, breakfast।"], [6.0, "One बजे, lunch।"], [7.9, "शाम six बजे, training।"], [9.4, "रात ten बजे, sleep।"]], "outro": "आपकी training किस time होती है?"},
- "calendar_30": {"timed": [[0.8, "Thirty days, ten seconds में।"], [5.6, "Day fifteen।"], [9.8, "Day thirty। Done।"]], "outro": "Day one, कब से?"},
+ "calendar_30": {"timed": [[0.8, "तुम्हारे पास thirty दिन हैं। क्या करोगे?"], [3.0, "Day one से start। रोज़ एक workout, बस इतना।"], [5.6, "Day fifteen। आधा रास्ता पूरा।"], [9.8, "Day thirty। Done! एक महीने की consistency।"]], "outro": "तुम्हारे thirty दिन कब start? Comment में day one लिखो, save करो, share करो।"},
  "quiz_rpe": {"timed": [[0.8, "RPE का मतलब पता है? Three seconds।"], [3.4, "Rate of Perceived Exertion, Reps Per Exercise, या Rest Period Extension?"], [7.2, "Answer, Rate of Perceived Exertion। मतलब set कितना heavy लगा।"]], "outro": "आपका last set कितने RPE का था? Comment करो और save कर लो।"},
  "ladder_pullup": {"items": ["Step one, dead hang।", "Step two, scapular pulls।", "Step three, band की help से।", "Step four, slowly नीचे आना।", "Step five, full pull-up।"], "outro": "आप किस step पर हैं?"},
 }

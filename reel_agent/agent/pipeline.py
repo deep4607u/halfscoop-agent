@@ -65,7 +65,11 @@ def pick_idea(ideas, state, cfg, want=None, rng=None):
     last_seen = {}
     for n, p in enumerate(posts):
         last_seen[p["template"]] = n
-    pool.sort(key=lambda i: (i["template"] == last_t, last_seen.get(i["template"], -1)))
+    left = {}
+    for i in pool:
+        left[i["template"]] = left.get(i["template"], 0) + 1
+    # a different template than last time; then the one with the most ideas waiting (so the tail never clashes); then longest ago
+    pool.sort(key=lambda i: (i["template"] == last_t, -left[i["template"]], last_seen.get(i["template"], -1)))
     return pool[0]
 
 
@@ -85,6 +89,9 @@ def pick_style(cfg, state, idea):
 # ------------------------------------------------------------------ voice and timing
 def make_synth(cfg, stub=False):
     """Returns synth(text) -> duration in seconds (None if no voice). stub=True estimates, used when voice is off."""
+    if cfg["voice"].get("engine") == "files":
+        import render_reel as rr, render_reel2  # noqa
+        return lambda text: rr.wav_dur(json.load(open(os.environ["REEL_VOICE_MAP"]))[text])
     if stub or cfg["voice"].get("engine") == "none":
         return lambda text: 0.085 * len(text) + 0.5
     import render_reel as rr
@@ -172,11 +179,17 @@ def plan_voice(idea, spec, synth):
             es = a + 0.6 + 1.2
         else:
             first = s0 + d[0] + 0.3
-            s15 = first + 4.0
-            s30 = s15 + d[1] + 3.5
+            early = list(range(1, len(texts) - 2))  # lines spoken while the first squares fill
+            lines = [(s0, texts[0], d[0])]
+            cur = first
+            for k in early:
+                lines.append((cur, texts[k], d[k]))
+                cur += d[k] + 0.3
+            s15 = max(first + 4.0, cur)
+            s30 = s15 + d[-2] + 3.5
             spec["cal_anchors"] = [[0, round(first, 2)], [14, round(s15, 2)], [spec.get("days", 30) - 1, round(s30, 2)]]
-            lines = [(s0, texts[0], d[0]), (s15, texts[1], d[1]), (s30, texts[2], d[2])]
-            es = s30 + d[2] + 0.8
+            lines += [(s15, texts[-2], d[-2]), (s30, texts[-1], d[-1])]
+            es = s30 + d[-1] + 0.8
         D = es + 2.6 + max(0.0, od - 2.1)
         es = D - 2.6
     else:  # tips, versus, form, poll: authored time hints, lines pushed later if they would overlap
@@ -310,6 +323,14 @@ def run(args, cfg=None, ideas=None, state=None, synth=None, http=instagram._http
             return 3
     lint.validate_idea(idea)
     style = pick_style(cfg, state, idea)
+    if getattr(args, "voice_files", None):  # the owner's own recordings (for example from ElevenLabs)
+        import voicefiles
+        cfg = json.loads(json.dumps(cfg))
+        mapping = voicefiles.load(args.voice_files, idea)
+        mp = os.path.join(tempfile.mkdtemp(prefix="vmap"), "map.json")
+        json.dump(mapping, open(mp, "w"), ensure_ascii=False)
+        os.environ["REEL_VOICE_MAP"] = mp
+        cfg["voice"].update(engine="files", name=None, require=True)
     stub = args.no_voice or cfg["voice"]["engine"] == "none"
     synth = synth or make_synth(cfg, stub)
     spec = build_spec(idea, style, cfg, synth)
@@ -391,6 +412,7 @@ def main(argv=None):
     ap.add_argument("--no-git", dest="git", action="store_false")
     ap.add_argument("--git", dest="git", action="store_true")
     ap.add_argument("--no-voice", action="store_true", help="skip speech (preview or test only)")
+    ap.add_argument("--voice-files", help="folder with the owner's recorded voice (one file per line, or one file)")
     ap.set_defaults(git=False)
     return run(ap.parse_args(argv))
 

@@ -358,6 +358,14 @@ def _flite_tempo():
 def tts_with_flite(text, out_wav, tmp, engine="auto", voice=None):
     """Order: edge-tts (calm settings), then the normal local engines, then ffmpeg's built-in English flite voice.
     The flite fallback is never used for non-English text (it would read it wrongly)."""
+    if engine == "files":  # the owner's own recordings, text -> wav map written by pipeline.py
+        import json as _j
+        m = _j.load(open(os.environ["REEL_VOICE_MAP"]))
+        src = m.get(text)
+        if src and os.path.exists(src):
+            shutil.copyfile(src, out_wav)
+            return "voice files (owner recordings)"
+        return None
     if engine == "elevenlabs":
         e = _eleven(text, out_wav, tmp, voice)
         if e:

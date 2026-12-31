@@ -32,7 +32,7 @@ def lint_caption(text, keywords=()):
     for b in BANNED:
         if b in low:
             errs.append("banned phrase: " + b)
-    asks = len(re.findall(r"\b(save this|comment [A-Za-z]+|comment your|send this|share this|tell me)\b", low))
+    asks = len(re.findall(r"\b(save this|comment \w+|comment your|send this|share this|tell me)\b", low))
     if asks != 1:
         warns.append("%d calls to action (want exactly 1)" % asks)
     for k in keywords:
